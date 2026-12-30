@@ -1,0 +1,19 @@
+<% const compare=preview&&p.sample&&p.screen&&p.slug==='toolaybox'
+for(const group of Object.keys(mediaLabels)){
+ const images=(p.media||[]).filter(x=>x.group===group)
+ if(group==='service'&&p.screen&&!compare) images.unshift({src:p.screen,alt:p.name+' 사용 화면'})
+ if(compare&&group==='device'){
+   images.push({src:p.screen,alt:'PC 글자 수 계산 화면',caption:'PC · 입력과 결과를 넓게 배치'},{src:'/toolaybox-mobile.png',alt:'모바일 글자 수 계산 화면',caption:'모바일 · 좁은 화면에서의 줄바꿈'})
+ }
+ if(!images.length)continue
+%>
+<section class="screens">
+  <h3><%=mediaLabels[group]%><%=preview&&p.sample?' · 예시':''%></h3>
+  <div class="shots <%=images.length===2&&group==='device'?'devices':''%>">
+<% for(const img of images){ %>
+      <figure><img class="screen" loading="lazy" src="<%=img.src%>" alt="<%=img.alt%>">
+<% if(img.caption){ %><figcaption><%=img.caption%></figcaption><% } %></figure>
+<% } %>
+  </div>
+</section>
+<% } %>

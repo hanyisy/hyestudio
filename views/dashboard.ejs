@@ -1,16 +1,51 @@
+<div class="dash-head">
 <p class="warning">디자인 검수용 가상 데이터 · 실제 운영 성과가 아닙니다.</p>
 <label>집계 기간<select id="period"><option value="1">오늘</option><option value="7" selected>최근 7일</option><option value="30">최근 30일</option><option value="0">기록 없는 기간</option></select></label>
-<% for(const [days,n,v,total] of [[1,1,126,812],[7,6,709,812],[30,24,2430,812]]){ %>
+</div>
+<% for(const {days,n,cards,charts,labels} of periods()){ %>
 <section data-days="<%=days%>" <%=days===7?'':'hidden'%>>
+<p>직전 <%=days%>일 대비 증감률 · 전환율도 상대 증감률로 표시합니다.</p>
 <div class="metrics">
-<% for(const [label,value] of Object.entries({'방문자':v,'페이지 조회':360*n,'서비스 이동':18*n,'데모 체험':31*n,'신규 구독':5*n,'누적 구독':total,'구독 전환율':(500*n/v).toFixed(1)+'%','문의 전환율':(300*n/v).toFixed(1)+'%'})){ %>
-<div><small><%=label%></small><strong><%=value%></strong></div><% } %></div>
-<h3>프로젝트별 조회 비교</h3>
+<% for(const card of cards){ %>
+<div><small><%=card.label%></small><strong><%=card.value%></strong><span><%=card.change%></span></div>
+<% } %></div>
+<div class="dash-grid">
+<% for(const [i,chart] of charts.entries()){
+ const max=Math.max(...chart.values,1),step=480/(labels.length-1)
+ const points=chart.values.map((value,j)=>[10+j*step,123-value*110/max])
+%>
+<section class="trend">
+<h2><%=chart.name%> 추이</h2>
+<svg viewBox="0 0 500 140" aria-hidden="true">
+<path d="M10 13H490 M10 68H490 M10 123H490" stroke="#dedfe5"/>
+<polyline fill="none" points="<%=points.map(p=>p.join(',')).join(' ')%>" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<% for(const [x,y] of points){ %><circle cx="<%=x%>" cy="<%=y%>" r="5" fill="currentColor"/><% } %>
+</svg>
+<dl><% labels.forEach((label,j)=>{ %><div><dt><%=label%></dt><dd><%=chart.values[j]%></dd></div><% }) %></dl>
+</section>
+<% } %>
+<section><h2>프로젝트별 조회 비교</h2>
 <% list.slice(0,6).forEach((x,i)=>{ %><label><%=x.name%> · <%=(60-i*9)*n%>회<meter min="0" max="60" value="<%=60-i*9%>"></meter></label><% }) %>
-<h3>검색 유입</h3><p>Google <%=43*n%> · 네이버 <%=25*n%> · Bing <%=4*n%></p>
-<p>노출 <%=1800*n%> · 클릭 <%=72*n%> · CTR 4%</p>
-<h3>배너 반응</h3><p>노출 <%=160*n%> · 클릭 <%=8*n%> · 클릭률 5%</p>
-<h3>문의 접수</h3><p>제작 <%=n%> · 협업 <%=n%> · 채용 <%=n%> · 그 외 0</p>
-<h3>개선 실험 기록</h3><p>예시 · 구독 버튼을 상세 본문 끝으로 이동한 두 그룹을 비교했습니다. 구독 전환율은 2.8%에서 3.2%로 변했습니다. 다음 실험에서는 모바일 유입을 분리합니다.</p>
+</section>
+<section><h2>검색 유입 채널</h2>
+<% for(const [name,count] of [['Google',43],['네이버',25],['Bing',4]]){ %>
+<label><%=name%> · <%=count*n%>회 · <%=(count/72*100).toFixed(1)%>%<meter min="0" max="72" value="<%=count%>"></meter></label>
+<% } %><p>검색 유입 <%=72*n%>회 기준</p>
+</section>
+</div>
+<div class="breakdown">
+<% for(const [name,values] of Object.entries({'배너 반응':{'노출':160*n,'클릭':8*n,'클릭률':'5%'},'검색 성과':{'노출':1800*n,'클릭':72*n,'CTR':'4%'},'문의 접수':{'제작':n,'협업':n,'채용':n,'그 외':0}})){ %>
+<section><h2><%=name%></h2><dl><% for(const [key,value] of Object.entries(values)){ %><div><dt><%=key%></dt><dd><%=value%></dd></div><% } %></dl></section>
+<% } %>
+</div>
 </section><% } %>
-<p id="noStats" hidden>이 기간에는 집계된 기록이 없습니다.</p>
+<p id="noStats" role="status" hidden>이 기간에는 집계된 기록이 없습니다.</p>
+<details class="criteria"><summary>지표별 집계 기준</summary>
+<p>방문자는 기간 내 중복을 제거하고 첫 방문 구간에 배정합니다. 조회, 외부 서비스 링크 이동, 데모 열기는 각각 반복을 포함한 건수입니다. 데모 완료 여부는 측정하지 않습니다.</p>
+<p>신규 구독은 확인을 완료한 건수, 누적 구독은 기간 말의 유효 구독자 수입니다. 문의는 접수 완료 건수입니다. 두 전환율은 각각 신규 구독 또는 문의 건수를 방문자 수로 나눈 백분율입니다. 클릭률은 클릭 수를 해당 노출 수로 나눕니다.</p>
+<p>추이 그래프는 각각 0부터 해당 구간 최댓값까지 표시합니다. 최근 30일은 오래된 날부터 5일씩 묶습니다.</p>
+</details>
+<section class="experiments"><h2>개선 실험 기록 · 전체 기간 예시</h2>
+<% for(const [date,change,result] of [['2025.04.18','구독 버튼을 상세 본문 끝으로 이동','구독 전환율 2.8% → 3.2%'],['2025.03.12','모바일 문의 양식의 선택 항목 축소','문의 전환율 1.5% → 1.9%']]){ %>
+<div><time><%=date%></time><span><%=change%></span><strong><%=result%></strong></div>
+<% } %></section>

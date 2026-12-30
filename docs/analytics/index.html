@@ -14,68 +14,279 @@
 <header><div class="wrap line"><a class="brand" href="../"><svg width="36" height="32" viewBox="0 0 36 32" fill="currentColor"><path d="M0 31L8 1H16L13 12H18L21 1H29L21 31H13L16 20H11L8 31ZM24 31L29 12H36L31 31Z"/></svg>Hye Studio</a>
 <nav><a class="" href="../projects/">프로젝트</a><a href="../experience/">경력·역량</a><a href="../analytics/">운영 성과</a><a href="../subscribe/">소식 구독</a></nav>
 <a class="pill" href="../contact/">문의하기 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17L17 3M4 3H17V16"/></svg></a></div></header>
-<main class="wrap narrow">
-<h1>Analytics</h1><p class="warning">디자인 검수용 가상 데이터 · 실제 운영 성과가 아닙니다.</p>
+<main class="wrap narrow dashboard">
+<h1>Analytics</h1><div class="dash-head">
+<p class="warning">디자인 검수용 가상 데이터 · 실제 운영 성과가 아닙니다.</p>
 <label>집계 기간<select id="period"><option value="1">오늘</option><option value="7" selected>최근 7일</option><option value="30">최근 30일</option><option value="0">기록 없는 기간</option></select></label>
+</div>
 
 <section data-days="1" hidden>
+<p>직전 1일 대비 증감률 · 전환율도 상대 증감률로 표시합니다.</p>
 <div class="metrics">
 
-<div><small>방문자</small><strong>126</strong></div>
-<div><small>페이지 조회</small><strong>360</strong></div>
-<div><small>서비스 이동</small><strong>18</strong></div>
-<div><small>데모 체험</small><strong>31</strong></div>
-<div><small>신규 구독</small><strong>5</strong></div>
-<div><small>누적 구독</small><strong>812</strong></div>
-<div><small>구독 전환율</small><strong>4.0%</strong></div>
-<div><small>문의 전환율</small><strong>2.4%</strong></div></div>
-<h3>프로젝트별 조회 비교</h3>
+<div><small>방문자</small><strong>126</strong><span>+5.0%</span></div>
+
+<div><small>페이지 조회</small><strong>360</strong><span>+6.5%</span></div>
+
+<div><small>서비스 이동</small><strong>18</strong><span>-5.3%</span></div>
+
+<div><small>데모 체험</small><strong>31</strong><span>+10.7%</span></div>
+
+<div><small>신규 구독</small><strong>5</strong><span>+25.0%</span></div>
+
+<div><small>누적 구독</small><strong>812</strong><span>+0.6%</span></div>
+
+<div><small>구독 전환율</small><strong>4.0%</strong><span>+19.0%</span></div>
+
+<div><small>문의 전환율</small><strong>2.4%</strong><span>-4.8%</span></div>
+</div>
+<div class="dash-grid">
+
+<section class="trend">
+<h2>방문자 추이</h2>
+<svg viewBox="0 0 500 140" aria-hidden="true">
+<path d="M10 13H490 M10 68H490 M10 123H490" stroke="#dedfe5"/>
+<polyline fill="none" points="10,107.28571428571429 170,60.142857142857146 330,13 490,28.714285714285708" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="10" cy="107.28571428571429" r="5" fill="currentColor"/><circle cx="170" cy="60.142857142857146" r="5" fill="currentColor"/><circle cx="330" cy="13" r="5" fill="currentColor"/><circle cx="490" cy="28.714285714285708" r="5" fill="currentColor"/>
+</svg>
+<dl><div><dt>00–06시</dt><dd>7</dd></div><div><dt>06–12시</dt><dd>28</dd></div><div><dt>12–18시</dt><dd>49</dd></div><div><dt>18–24시</dt><dd>42</dd></div></dl>
+</section>
+
+<section class="trend">
+<h2>페이지 조회 추이</h2>
+<svg viewBox="0 0 500 140" aria-hidden="true">
+<path d="M10 13H490 M10 68H490 M10 123H490" stroke="#dedfe5"/>
+<polyline fill="none" points="10,123 170,36.945578231292515 330,49.66666666666667 490,13" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="10" cy="123" r="5" fill="currentColor"/><circle cx="170" cy="36.945578231292515" r="5" fill="currentColor"/><circle cx="330" cy="49.66666666666667" r="5" fill="currentColor"/><circle cx="490" cy="13" r="5" fill="currentColor"/>
+</svg>
+<dl><div><dt>00–06시</dt><dd>0</dd></div><div><dt>06–12시</dt><dd>115</dd></div><div><dt>12–18시</dt><dd>98</dd></div><div><dt>18–24시</dt><dd>147</dd></div></dl>
+</section>
+
+<section class="trend">
+<h2>신규 구독 추이</h2>
+<svg viewBox="0 0 500 140" aria-hidden="true">
+<path d="M10 13H490 M10 68H490 M10 123H490" stroke="#dedfe5"/>
+<polyline fill="none" points="10,123 170,13 330,13 490,68" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="10" cy="123" r="5" fill="currentColor"/><circle cx="170" cy="13" r="5" fill="currentColor"/><circle cx="330" cy="13" r="5" fill="currentColor"/><circle cx="490" cy="68" r="5" fill="currentColor"/>
+</svg>
+<dl><div><dt>00–06시</dt><dd>0</dd></div><div><dt>06–12시</dt><dd>2</dd></div><div><dt>12–18시</dt><dd>2</dd></div><div><dt>18–24시</dt><dd>1</dd></div></dl>
+</section>
+
+<section class="trend">
+<h2>문의 접수 추이</h2>
+<svg viewBox="0 0 500 140" aria-hidden="true">
+<path d="M10 13H490 M10 68H490 M10 123H490" stroke="#dedfe5"/>
+<polyline fill="none" points="10,13 170,123 330,13 490,13" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="10" cy="13" r="5" fill="currentColor"/><circle cx="170" cy="123" r="5" fill="currentColor"/><circle cx="330" cy="13" r="5" fill="currentColor"/><circle cx="490" cy="13" r="5" fill="currentColor"/>
+</svg>
+<dl><div><dt>00–06시</dt><dd>1</dd></div><div><dt>06–12시</dt><dd>0</dd></div><div><dt>12–18시</dt><dd>1</dd></div><div><dt>18–24시</dt><dd>1</dd></div></dl>
+</section>
+
+<section><h2>프로젝트별 조회 비교</h2>
 <label>ToolayBox · 60회<meter min="0" max="60" value="60"></meter></label><label>Frame · 51회<meter min="0" max="60" value="51"></meter></label><label>Front_ad · 42회<meter min="0" max="60" value="42"></meter></label><label>Moss · 33회<meter min="0" max="60" value="33"></meter></label><label>Tone Lab · 24회<meter min="0" max="60" value="24"></meter></label><label>Hye Studio · 15회<meter min="0" max="60" value="15"></meter></label>
-<h3>검색 유입</h3><p>Google 43 · 네이버 25 · Bing 4</p>
-<p>노출 1800 · 클릭 72 · CTR 4%</p>
-<h3>배너 반응</h3><p>노출 160 · 클릭 8 · 클릭률 5%</p>
-<h3>문의 접수</h3><p>제작 1 · 협업 1 · 채용 1 · 그 외 0</p>
-<h3>개선 실험 기록</h3><p>예시 · 구독 버튼을 상세 본문 끝으로 이동한 두 그룹을 비교했습니다. 구독 전환율은 2.8%에서 3.2%로 변했습니다. 다음 실험에서는 모바일 유입을 분리합니다.</p>
+</section>
+<section><h2>검색 유입 채널</h2>
+
+<label>Google · 43회 · 59.7%<meter min="0" max="72" value="43"></meter></label>
+
+<label>네이버 · 25회 · 34.7%<meter min="0" max="72" value="25"></meter></label>
+
+<label>Bing · 4회 · 5.6%<meter min="0" max="72" value="4"></meter></label>
+<p>검색 유입 72회 기준</p>
+</section>
+</div>
+<div class="breakdown">
+
+<section><h2>배너 반응</h2><dl><div><dt>노출</dt><dd>160</dd></div><div><dt>클릭</dt><dd>8</dd></div><div><dt>클릭률</dt><dd>5%</dd></div></dl></section>
+
+<section><h2>검색 성과</h2><dl><div><dt>노출</dt><dd>1800</dd></div><div><dt>클릭</dt><dd>72</dd></div><div><dt>CTR</dt><dd>4%</dd></div></dl></section>
+
+<section><h2>문의 접수</h2><dl><div><dt>제작</dt><dd>1</dd></div><div><dt>협업</dt><dd>1</dd></div><div><dt>채용</dt><dd>1</dd></div><div><dt>그 외</dt><dd>0</dd></div></dl></section>
+
+</div>
 </section>
 <section data-days="7" >
+<p>직전 7일 대비 증감률 · 전환율도 상대 증감률로 표시합니다.</p>
 <div class="metrics">
 
-<div><small>방문자</small><strong>709</strong></div>
-<div><small>페이지 조회</small><strong>2160</strong></div>
-<div><small>서비스 이동</small><strong>108</strong></div>
-<div><small>데모 체험</small><strong>186</strong></div>
-<div><small>신규 구독</small><strong>30</strong></div>
-<div><small>누적 구독</small><strong>812</strong></div>
-<div><small>구독 전환율</small><strong>4.2%</strong></div>
-<div><small>문의 전환율</small><strong>2.5%</strong></div></div>
-<h3>프로젝트별 조회 비교</h3>
+<div><small>방문자</small><strong>709</strong><span>+7.1%</span></div>
+
+<div><small>페이지 조회</small><strong>2,160</strong><span>+5.9%</span></div>
+
+<div><small>서비스 이동</small><strong>108</strong><span>+5.9%</span></div>
+
+<div><small>데모 체험</small><strong>186</strong><span>-6.5%</span></div>
+
+<div><small>신규 구독</small><strong>30</strong><span>+11.1%</span></div>
+
+<div><small>누적 구독</small><strong>812</strong><span>+3.8%</span></div>
+
+<div><small>구독 전환율</small><strong>4.2%</strong><span>+3.7%</span></div>
+
+<div><small>문의 전환율</small><strong>2.5%</strong><span>-1.1%</span></div>
+</div>
+<div class="dash-grid">
+
+<section class="trend">
+<h2>방문자 추이</h2>
+<svg viewBox="0 0 500 140" aria-hidden="true">
+<path d="M10 13H490 M10 68H490 M10 123H490" stroke="#dedfe5"/>
+<polyline fill="none" points="10,62.92307692307692 90,33.30769230769231 170,42.61538461538461 250,23.15384615384616 330,52.769230769230774 410,33.30769230769231 490,13" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="10" cy="62.92307692307692" r="5" fill="currentColor"/><circle cx="90" cy="33.30769230769231" r="5" fill="currentColor"/><circle cx="170" cy="42.61538461538461" r="5" fill="currentColor"/><circle cx="250" cy="23.15384615384616" r="5" fill="currentColor"/><circle cx="330" cy="52.769230769230774" r="5" fill="currentColor"/><circle cx="410" cy="33.30769230769231" r="5" fill="currentColor"/><circle cx="490" cy="13" r="5" fill="currentColor"/>
+</svg>
+<dl><div><dt>6일 전</dt><dd>71</dd></div><div><dt>5일 전</dt><dd>106</dd></div><div><dt>4일 전</dt><dd>95</dd></div><div><dt>3일 전</dt><dd>118</dd></div><div><dt>2일 전</dt><dd>83</dd></div><div><dt>어제</dt><dd>106</dd></div><div><dt>오늘</dt><dd>130</dd></div></dl>
+</section>
+
+<section class="trend">
+<h2>페이지 조회 추이</h2>
+<svg viewBox="0 0 500 140" aria-hidden="true">
+<path d="M10 13H490 M10 68H490 M10 123H490" stroke="#dedfe5"/>
+<polyline fill="none" points="10,80.73148148148148 90,21.40277777777777 170,63.6712962962963 250,13 330,72.3287037037037 410,21.40277777777777 490,38.46296296296296" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="10" cy="80.73148148148148" r="5" fill="currentColor"/><circle cx="90" cy="21.40277777777777" r="5" fill="currentColor"/><circle cx="170" cy="63.6712962962963" r="5" fill="currentColor"/><circle cx="250" cy="13" r="5" fill="currentColor"/><circle cx="330" cy="72.3287037037037" r="5" fill="currentColor"/><circle cx="410" cy="21.40277777777777" r="5" fill="currentColor"/><circle cx="490" cy="38.46296296296296" r="5" fill="currentColor"/>
+</svg>
+<dl><div><dt>6일 전</dt><dd>166</dd></div><div><dt>5일 전</dt><dd>399</dd></div><div><dt>4일 전</dt><dd>233</dd></div><div><dt>3일 전</dt><dd>432</dd></div><div><dt>2일 전</dt><dd>199</dd></div><div><dt>어제</dt><dd>399</dd></div><div><dt>오늘</dt><dd>332</dd></div></dl>
+</section>
+
+<section class="trend">
+<h2>신규 구독 추이</h2>
+<svg viewBox="0 0 500 140" aria-hidden="true">
+<path d="M10 13H490 M10 68H490 M10 123H490" stroke="#dedfe5"/>
+<polyline fill="none" points="10,86.33333333333334 90,31.33333333333333 170,13 250,68 330,49.66666666666667 410,13 490,49.66666666666667" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="10" cy="86.33333333333334" r="5" fill="currentColor"/><circle cx="90" cy="31.33333333333333" r="5" fill="currentColor"/><circle cx="170" cy="13" r="5" fill="currentColor"/><circle cx="250" cy="68" r="5" fill="currentColor"/><circle cx="330" cy="49.66666666666667" r="5" fill="currentColor"/><circle cx="410" cy="13" r="5" fill="currentColor"/><circle cx="490" cy="49.66666666666667" r="5" fill="currentColor"/>
+</svg>
+<dl><div><dt>6일 전</dt><dd>2</dd></div><div><dt>5일 전</dt><dd>5</dd></div><div><dt>4일 전</dt><dd>6</dd></div><div><dt>3일 전</dt><dd>3</dd></div><div><dt>2일 전</dt><dd>4</dd></div><div><dt>어제</dt><dd>6</dd></div><div><dt>오늘</dt><dd>4</dd></div></dl>
+</section>
+
+<section class="trend">
+<h2>문의 접수 추이</h2>
+<svg viewBox="0 0 500 140" aria-hidden="true">
+<path d="M10 13H490 M10 68H490 M10 123H490" stroke="#dedfe5"/>
+<polyline fill="none" points="10,68 90,40.5 170,68 250,40.5 330,68 410,68 490,13" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="10" cy="68" r="5" fill="currentColor"/><circle cx="90" cy="40.5" r="5" fill="currentColor"/><circle cx="170" cy="68" r="5" fill="currentColor"/><circle cx="250" cy="40.5" r="5" fill="currentColor"/><circle cx="330" cy="68" r="5" fill="currentColor"/><circle cx="410" cy="68" r="5" fill="currentColor"/><circle cx="490" cy="13" r="5" fill="currentColor"/>
+</svg>
+<dl><div><dt>6일 전</dt><dd>2</dd></div><div><dt>5일 전</dt><dd>3</dd></div><div><dt>4일 전</dt><dd>2</dd></div><div><dt>3일 전</dt><dd>3</dd></div><div><dt>2일 전</dt><dd>2</dd></div><div><dt>어제</dt><dd>2</dd></div><div><dt>오늘</dt><dd>4</dd></div></dl>
+</section>
+
+<section><h2>프로젝트별 조회 비교</h2>
 <label>ToolayBox · 360회<meter min="0" max="60" value="60"></meter></label><label>Frame · 306회<meter min="0" max="60" value="51"></meter></label><label>Front_ad · 252회<meter min="0" max="60" value="42"></meter></label><label>Moss · 198회<meter min="0" max="60" value="33"></meter></label><label>Tone Lab · 144회<meter min="0" max="60" value="24"></meter></label><label>Hye Studio · 90회<meter min="0" max="60" value="15"></meter></label>
-<h3>검색 유입</h3><p>Google 258 · 네이버 150 · Bing 24</p>
-<p>노출 10800 · 클릭 432 · CTR 4%</p>
-<h3>배너 반응</h3><p>노출 960 · 클릭 48 · 클릭률 5%</p>
-<h3>문의 접수</h3><p>제작 6 · 협업 6 · 채용 6 · 그 외 0</p>
-<h3>개선 실험 기록</h3><p>예시 · 구독 버튼을 상세 본문 끝으로 이동한 두 그룹을 비교했습니다. 구독 전환율은 2.8%에서 3.2%로 변했습니다. 다음 실험에서는 모바일 유입을 분리합니다.</p>
+</section>
+<section><h2>검색 유입 채널</h2>
+
+<label>Google · 258회 · 59.7%<meter min="0" max="72" value="43"></meter></label>
+
+<label>네이버 · 150회 · 34.7%<meter min="0" max="72" value="25"></meter></label>
+
+<label>Bing · 24회 · 5.6%<meter min="0" max="72" value="4"></meter></label>
+<p>검색 유입 432회 기준</p>
+</section>
+</div>
+<div class="breakdown">
+
+<section><h2>배너 반응</h2><dl><div><dt>노출</dt><dd>960</dd></div><div><dt>클릭</dt><dd>48</dd></div><div><dt>클릭률</dt><dd>5%</dd></div></dl></section>
+
+<section><h2>검색 성과</h2><dl><div><dt>노출</dt><dd>10800</dd></div><div><dt>클릭</dt><dd>432</dd></div><div><dt>CTR</dt><dd>4%</dd></div></dl></section>
+
+<section><h2>문의 접수</h2><dl><div><dt>제작</dt><dd>6</dd></div><div><dt>협업</dt><dd>6</dd></div><div><dt>채용</dt><dd>6</dd></div><div><dt>그 외</dt><dd>0</dd></div></dl></section>
+
+</div>
 </section>
 <section data-days="30" hidden>
+<p>직전 30일 대비 증감률 · 전환율도 상대 증감률로 표시합니다.</p>
 <div class="metrics">
 
-<div><small>방문자</small><strong>2430</strong></div>
-<div><small>페이지 조회</small><strong>8640</strong></div>
-<div><small>서비스 이동</small><strong>432</strong></div>
-<div><small>데모 체험</small><strong>744</strong></div>
-<div><small>신규 구독</small><strong>120</strong></div>
-<div><small>누적 구독</small><strong>812</strong></div>
-<div><small>구독 전환율</small><strong>4.9%</strong></div>
-<div><small>문의 전환율</small><strong>3.0%</strong></div></div>
-<h3>프로젝트별 조회 비교</h3>
-<label>ToolayBox · 1440회<meter min="0" max="60" value="60"></meter></label><label>Frame · 1224회<meter min="0" max="60" value="51"></meter></label><label>Front_ad · 1008회<meter min="0" max="60" value="42"></meter></label><label>Moss · 792회<meter min="0" max="60" value="33"></meter></label><label>Tone Lab · 576회<meter min="0" max="60" value="24"></meter></label><label>Hye Studio · 360회<meter min="0" max="60" value="15"></meter></label>
-<h3>검색 유입</h3><p>Google 1032 · 네이버 600 · Bing 96</p>
-<p>노출 43200 · 클릭 1728 · CTR 4%</p>
-<h3>배너 반응</h3><p>노출 3840 · 클릭 192 · 클릭률 5%</p>
-<h3>문의 접수</h3><p>제작 24 · 협업 24 · 채용 24 · 그 외 0</p>
-<h3>개선 실험 기록</h3><p>예시 · 구독 버튼을 상세 본문 끝으로 이동한 두 그룹을 비교했습니다. 구독 전환율은 2.8%에서 3.2%로 변했습니다. 다음 실험에서는 모바일 유입을 분리합니다.</p>
+<div><small>방문자</small><strong>2,430</strong><span>+11.5%</span></div>
+
+<div><small>페이지 조회</small><strong>8,640</strong><span>+9.4%</span></div>
+
+<div><small>서비스 이동</small><strong>432</strong><span>-6.1%</span></div>
+
+<div><small>데모 체험</small><strong>744</strong><span>+9.7%</span></div>
+
+<div><small>신규 구독</small><strong>120</strong><span>+6.2%</span></div>
+
+<div><small>누적 구독</small><strong>812</strong><span>+17.3%</span></div>
+
+<div><small>구독 전환율</small><strong>4.9%</strong><span>-4.7%</span></div>
+
+<div><small>문의 전환율</small><strong>3.0%</strong><span>-5.0%</span></div>
+</div>
+<div class="dash-grid">
+
+<section class="trend">
+<h2>방문자 추이</h2>
+<svg viewBox="0 0 500 140" aria-hidden="true">
+<path d="M10 13H490 M10 68H490 M10 123H490" stroke="#dedfe5"/>
+<polyline fill="none" points="10,68 106,47.52554744525547 202,54.14963503649635 298,26.85036496350365 394,40.7007299270073 490,13" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="10" cy="68" r="5" fill="currentColor"/><circle cx="106" cy="47.52554744525547" r="5" fill="currentColor"/><circle cx="202" cy="54.14963503649635" r="5" fill="currentColor"/><circle cx="298" cy="26.85036496350365" r="5" fill="currentColor"/><circle cx="394" cy="40.7007299270073" r="5" fill="currentColor"/><circle cx="490" cy="13" r="5" fill="currentColor"/>
+</svg>
+<dl><div><dt>1–5일</dt><dd>274</dd></div><div><dt>6–10일</dt><dd>376</dd></div><div><dt>11–15일</dt><dd>343</dd></div><div><dt>16–20일</dt><dd>479</dd></div><div><dt>21–25일</dt><dd>410</dd></div><div><dt>26–30일</dt><dd>548</dd></div></dl>
 </section>
-<p id="noStats" hidden>이 기간에는 집계된 기록이 없습니다.</p>
+
+<section class="trend">
+<h2>페이지 조회 추이</h2>
+<svg viewBox="0 0 500 140" aria-hidden="true">
+<path d="M10 13H490 M10 68H490 M10 123H490" stroke="#dedfe5"/>
+<polyline fill="none" points="10,82.49812382739212 106,41.94465290806754 202,70.88930581613508 298,24.55722326454034 394,59.332082551594745 490,13" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="10" cy="82.49812382739212" r="5" fill="currentColor"/><circle cx="106" cy="41.94465290806754" r="5" fill="currentColor"/><circle cx="202" cy="70.88930581613508" r="5" fill="currentColor"/><circle cx="298" cy="24.55722326454034" r="5" fill="currentColor"/><circle cx="394" cy="59.332082551594745" r="5" fill="currentColor"/><circle cx="490" cy="13" r="5" fill="currentColor"/>
+</svg>
+<dl><div><dt>1–5일</dt><dd>785</dd></div><div><dt>6–10일</dt><dd>1571</dd></div><div><dt>11–15일</dt><dd>1010</dd></div><div><dt>16–20일</dt><dd>1908</dd></div><div><dt>21–25일</dt><dd>1234</dd></div><div><dt>26–30일</dt><dd>2132</dd></div></dl>
+</section>
+
+<section class="trend">
+<h2>신규 구독 추이</h2>
+<svg viewBox="0 0 500 140" aria-hidden="true">
+<path d="M10 13H490 M10 68H490 M10 123H490" stroke="#dedfe5"/>
+<polyline fill="none" points="10,86.33333333333334 106,53.33333333333333 202,38.66666666666667 298,60.666666666666664 394,46 490,13" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="10" cy="86.33333333333334" r="5" fill="currentColor"/><circle cx="106" cy="53.33333333333333" r="5" fill="currentColor"/><circle cx="202" cy="38.66666666666667" r="5" fill="currentColor"/><circle cx="298" cy="60.666666666666664" r="5" fill="currentColor"/><circle cx="394" cy="46" r="5" fill="currentColor"/><circle cx="490" cy="13" r="5" fill="currentColor"/>
+</svg>
+<dl><div><dt>1–5일</dt><dd>10</dd></div><div><dt>6–10일</dt><dd>19</dd></div><div><dt>11–15일</dt><dd>23</dd></div><div><dt>16–20일</dt><dd>17</dd></div><div><dt>21–25일</dt><dd>21</dd></div><div><dt>26–30일</dt><dd>30</dd></div></dl>
+</section>
+
+<section class="trend">
+<h2>문의 접수 추이</h2>
+<svg viewBox="0 0 500 140" aria-hidden="true">
+<path d="M10 13H490 M10 68H490 M10 123H490" stroke="#dedfe5"/>
+<polyline fill="none" points="10,44.42857142857143 106,44.42857142857143 202,28.714285714285708 298,28.714285714285708 394,13 490,13" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="10" cy="44.42857142857143" r="5" fill="currentColor"/><circle cx="106" cy="44.42857142857143" r="5" fill="currentColor"/><circle cx="202" cy="28.714285714285708" r="5" fill="currentColor"/><circle cx="298" cy="28.714285714285708" r="5" fill="currentColor"/><circle cx="394" cy="13" r="5" fill="currentColor"/><circle cx="490" cy="13" r="5" fill="currentColor"/>
+</svg>
+<dl><div><dt>1–5일</dt><dd>10</dd></div><div><dt>6–10일</dt><dd>10</dd></div><div><dt>11–15일</dt><dd>12</dd></div><div><dt>16–20일</dt><dd>12</dd></div><div><dt>21–25일</dt><dd>14</dd></div><div><dt>26–30일</dt><dd>14</dd></div></dl>
+</section>
+
+<section><h2>프로젝트별 조회 비교</h2>
+<label>ToolayBox · 1440회<meter min="0" max="60" value="60"></meter></label><label>Frame · 1224회<meter min="0" max="60" value="51"></meter></label><label>Front_ad · 1008회<meter min="0" max="60" value="42"></meter></label><label>Moss · 792회<meter min="0" max="60" value="33"></meter></label><label>Tone Lab · 576회<meter min="0" max="60" value="24"></meter></label><label>Hye Studio · 360회<meter min="0" max="60" value="15"></meter></label>
+</section>
+<section><h2>검색 유입 채널</h2>
+
+<label>Google · 1032회 · 59.7%<meter min="0" max="72" value="43"></meter></label>
+
+<label>네이버 · 600회 · 34.7%<meter min="0" max="72" value="25"></meter></label>
+
+<label>Bing · 96회 · 5.6%<meter min="0" max="72" value="4"></meter></label>
+<p>검색 유입 1728회 기준</p>
+</section>
+</div>
+<div class="breakdown">
+
+<section><h2>배너 반응</h2><dl><div><dt>노출</dt><dd>3840</dd></div><div><dt>클릭</dt><dd>192</dd></div><div><dt>클릭률</dt><dd>5%</dd></div></dl></section>
+
+<section><h2>검색 성과</h2><dl><div><dt>노출</dt><dd>43200</dd></div><div><dt>클릭</dt><dd>1728</dd></div><div><dt>CTR</dt><dd>4%</dd></div></dl></section>
+
+<section><h2>문의 접수</h2><dl><div><dt>제작</dt><dd>24</dd></div><div><dt>협업</dt><dd>24</dd></div><div><dt>채용</dt><dd>24</dd></div><div><dt>그 외</dt><dd>0</dd></div></dl></section>
+
+</div>
+</section>
+<p id="noStats" role="status" hidden>이 기간에는 집계된 기록이 없습니다.</p>
+<details class="criteria"><summary>지표별 집계 기준</summary>
+<p>방문자는 기간 내 중복을 제거하고 첫 방문 구간에 배정합니다. 조회, 외부 서비스 링크 이동, 데모 열기는 각각 반복을 포함한 건수입니다. 데모 완료 여부는 측정하지 않습니다.</p>
+<p>신규 구독은 확인을 완료한 건수, 누적 구독은 기간 말의 유효 구독자 수입니다. 문의는 접수 완료 건수입니다. 두 전환율은 각각 신규 구독 또는 문의 건수를 방문자 수로 나눈 백분율입니다. 클릭률은 클릭 수를 해당 노출 수로 나눕니다.</p>
+<p>추이 그래프는 각각 0부터 해당 구간 최댓값까지 표시합니다. 최근 30일은 오래된 날부터 5일씩 묶습니다.</p>
+</details>
+<section class="experiments"><h2>개선 실험 기록 · 전체 기간 예시</h2>
+
+<div><time>2025.04.18</time><span>구독 버튼을 상세 본문 끝으로 이동</span><strong>구독 전환율 2.8% → 3.2%</strong></div>
+
+<div><time>2025.03.12</time><span>모바일 문의 양식의 선택 항목 축소</span><strong>문의 전환율 1.5% → 1.9%</strong></div>
+</section>
 
 
 </main><footer class="wrap line"><strong>© Hye Studio</strong><a href="../experience/">경력·역량 ↗</a><a href="../subscribe/">소식 구독 ↗</a><a href="../contact/">문의하기 ↗</a></footer></body></html>

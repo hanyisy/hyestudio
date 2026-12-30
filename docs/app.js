@@ -191,3 +191,20 @@ if ($("#colors")) {
   };
   $("#colors").click();
 }
+
+const roleMenu = $(".role-menu");
+if (roleMenu) {
+  document.addEventListener("click", (event) => {
+    if (!roleMenu.contains(event.target)) roleMenu.open = false;
+  });
+  roleMenu.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      roleMenu.open = false;
+      roleMenu.querySelector("summary").focus();
+    }
+  });
+  roleMenu.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !roleMenu.contains(event.relatedTarget))
+      roleMenu.open = false;
+  });
+}

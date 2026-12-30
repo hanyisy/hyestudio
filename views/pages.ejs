@@ -1,8 +1,5 @@
 <% if(path==='/experience'){ %>
-<h2>경력과 역량</h2><p>서비스 기획부터 화면 디자인, 반응형 웹 개발과 운영까지 프로젝트별 작업 범위를 소개합니다.</p>
-<%-include('roles')%>
-<% for(const k in skills){ %><h3><%=roles[k]%></h3><p><%=skills[k]%></p><% } %>
-<% for(const c of active(history)){ %><article class="entry"><small><%=c.sample?'가상 경력 · ':''%><%=c.period%></small><h2><%=c.name%></h2><p><%=c.body%></p><p><%=c.stack%></p><strong><%=c.result%></strong></article><% } %><h3>프로젝트 이력</h3><a href="/projects/studio">Hye Studio · 프로젝트 쇼룸 구축 ↗</a><p>Node.js · Express · SQLite · HTML · CSS · JavaScript</p>
+<%-include('experience')%>
 <% }else if(path==='/analytics'){ %><% if(preview){ %><%-include('dashboard')%><% }else{ %><h2>사이트 이용 현황</h2><p>현재 서버의 누적 요청 수입니다. 재방문과 새로고침을 포함하며 순 방문자 수와 다릅니다.</p>
 <% for(const s of stats){ %><h3><%=s.kind%> · <%=s.n%>회</h3><% } %>
 <% } %><% }else if(path==='/contact'){ %><h2>프로젝트 문의</h2>

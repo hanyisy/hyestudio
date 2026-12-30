@@ -5,6 +5,7 @@
 <label>URL ID<input name="slug" pattern="[a-z0-9-]+" required value="<%=x.slug%>" <%=x.slug?'readonly':''%>></label>
 <% for(const [key,label] of Object.entries({name:'이름',summary:'소개 및 검색 설명',status:'상태',order:'순서',image:'이미지 URL',link:'사이트 URL',demo:'외부 데모 URL',repo:'공개 저장소 URL',detail:'상세 문서 URL',screen:'실제 화면 이미지 URL',alt:'대체 텍스트',seoTitle:'SEO 제목',description:'검색 설명',share:'공유 이미지 URL' })){ %>
 <label><%=label%><input <%=key==='status'?'list=statuses':''%> name="<%=key%>" value="<%=x[key]%>" type="<%=key==='order'?'number':'text'%>"></label><% } %>
+<%-include('media-editor',{x})%>
 <select name="type"><% for(const t of types){ %><option <%=t===x.type?'selected':''%>><%=t%></option><% } %></select>
 <% for(const k in {body:1,...fields,...roles}){ %><label><%=roles[k]||fields[k]||'상세 내용'%><textarea name="<%=k%>"><%=x[k]%></textarea></label>
 <% if(roles[k]){ %>
@@ -36,3 +37,11 @@ const rows=section==='kind'?kinds.map(id=>({id,enabled:!blocked.includes(id)})):
 <% for(const k in roles){ %><form action="/admin/content" method="post">
 <input type="hidden" name="section" value="skill"><input type="hidden" name="id" value="<%=k%>">
 <label><%=roles[k]%><textarea name="name" required><%=skills[k]%></textarea></label><button>저장</button></form><% } %>
+<h2>Studio Reel</h2>
+<form action="/admin/content" method="post">
+  <input type="hidden" name="section" value="reel"><input type="hidden" name="id" value="home">
+  <label>영상 HTTPS 주소<input type="url" name="video" value="<%=reel.video%>"></label>
+  <label>대표 이미지 HTTPS 주소<input type="url" name="image" value="<%=reel.image%>"></label>
+  <label><input type="checkbox" name="enabled" <%=reel.enabled?'checked':''%>>메인에 표시</label>
+  <button>저장</button>
+</form>

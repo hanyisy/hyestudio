@@ -1,3 +1,4 @@
+import { periods } from "./dashboard.js";
 import express from "express";
 import { rateLimit } from "express-rate-limit";
 import { DatabaseSync } from "node:sqlite";
@@ -69,6 +70,15 @@ const safeUrl = (v) =>
 
 const log = (kind, item = "") =>
   run("INSERT INTO events(kind,item) VALUES(?,?)", kind, item);
+const mediaLabels = {
+  service: "서비스 화면",
+  device: "PC와 모바일",
+  feature: "주요 기능",
+  process: "제작 과정",
+  comparison: "개선 전후",
+  design: "디자인 시안",
+  evidence: "운영 성과 자료",
+};
 const pages = {
   "/": "Project Gallery",
   "/projects": "All Projects",
@@ -168,6 +178,9 @@ app.use((q, r, next) => {
       ...skills,
       ...Object.fromEntries(settings("skill", []).map((x) => [x.id, x.name])),
     },
+    mediaLabels,
+    periods,
+    reel: settings("reel", [{ id: "home", enabled: true }])[0],
     banners,
     history,
     active,
@@ -417,7 +430,20 @@ app.post("/admin/content", (q, r) => {
     log("관리자 해지");
     return r.redirect(303, "/admin");
   }
-  if (section === "delete") {
+  if (section === "reel") {
+    if (id !== "home" || ![v.video, v.image].every(safeUrl)) return bad(r);
+    run(
+      "INSERT OR REPLACE INTO content VALUES(?,?,?)",
+      section,
+      id,
+      JSON.stringify({
+        id,
+        video: v.video,
+        image: v.image,
+        enabled: !!v.enabled,
+      }),
+    );
+  } else if (section === "delete") {
     if (q.body.confirm !== id || !q.projects.some((p) => p.slug === id))
       return bad(r);
     run("DELETE FROM projects WHERE slug=?", id);
@@ -480,7 +506,18 @@ app.post("/admin", (q, r) => {
       return bad(r);
     if (q.projects.some((x) => x.slug === b.slug) && b.existing !== "1")
       return bad(r);
-    const p = { ...b, order: Number(b.order) || 0 };
+    const media = [];
+    for (const group of Object.keys(mediaLabels)) {
+      const field = "media_" + group;
+      for (const line of (b[field] || "").split("\n")) {
+        if (!line.trim()) continue;
+        const [src, alt, ...text] = line.split("|").map((x) => x.trim());
+        if (!src || !safeUrl(src) || !alt) return bad(r);
+        media.push({ group, src, alt, caption: text.join(" | ") });
+      }
+      delete b[field];
+    }
+    const p = { ...b, media, order: Number(b.order) || 0 };
     for (const k of ["published", "indexable", "sample", "sale"]) p[k] = !!b[k];
     if (p.slug === "studio") p.sale = false;
     save(p);

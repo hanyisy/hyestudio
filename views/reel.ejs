@@ -1,0 +1,11 @@
+<% if(reel.enabled){ %>
+<section class="reel <%=reel.video?'player':reel.image?'poster':''%>" aria-label="소개 영상">
+<% if(reel.video){ %>
+    <video controls playsinline muted preload="none" aria-label="Studio Reel" <% if(reel.image){ %>poster="<%=reel.image%>"<% } %> src="<%=reel.video%>"></video>
+<% }else{ %>
+<% if(reel.image){ %><img src="<%=reel.image%>" alt=""><% } %>
+    <strong>Studio Reel</strong>
+    <span>영상 준비 중</span>
+<% } %>
+</section>
+<% } %>

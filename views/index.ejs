@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<% const pageTitle=p?.seoTitle||title, desc=p?.description||p?.summary||skills[path.slice(1)]||title+' · Hye Studio의 웹 서비스, 디자인, 도구와 실험 프로젝트' %>
+<% const pageTitle=path.startsWith('/demo/')?title+' 데모':p?.seoTitle||title, desc=path.startsWith('/demo/')?'체험용 데모 · '+p.summary:p?.description||p?.summary||skills[path.slice(1)]||title+' · Hye Studio의 웹 서비스, 디자인, 도구와 실험 프로젝트' %>
 <% if(preview){ %><meta http-equiv="Content-Security-Policy" content="form-action 'none'"><% } %>
 <title><%=pageTitle%> — Hye Studio</title>
 <meta name="description" content="<%=desc%>">
@@ -14,16 +14,16 @@
 <header><div class="wrap line"><a class="brand" href="/"><svg width="36" height="32" viewBox="0 0 36 32" fill="currentColor"><path d="M0 31L8 1H16L13 12H18L21 1H29L21 31H13L16 20H11L8 31ZM24 31L29 12H36L31 31Z"/></svg>Hye Studio</a>
 <nav><a class="<%=gallery||p?'active':''%>" href="/projects">프로젝트</a><a href="/experience">경력·역량</a><a href="/analytics">운영 성과</a><a href="/subscribe">소식 구독</a></nav>
 <a class="pill" href="/contact">문의하기 <%-arrow%></a></div></header>
-<main class="wrap <%=gallery&&!notice?'':'narrow'%>">
+<main class="wrap <%=gallery&&!notice?'':'narrow '+(path==='/analytics'?'dashboard':path==='/experience'?'experience':'')%>">
 <% if(notice){ %><h2><%=notice%></h2><a href="/">갤러리로 돌아가기 →</a>
 <% }else if(gallery){ %>
 <% if(path === "/"){ %>
-<section class="reel" aria-label="소개 영상">
-  <strong>Studio Reel</strong>
-  <span>영상 준비 중</span>
-</section>
+<%-include('reel')%>
 <% } %>
-<h1><%=title%><sup><%=String(items.length).padStart(2,'0')%></sup></h1>
+<div class="gallery-title"><h1><%=title%><sup><%=String(items.length).padStart(2,'0')%></sup></h1>
+<% if(path==='/'||path==='/projects'){ %>
+<details class="role-menu"><summary>직무별 포트폴리오</summary><%-include('roles')%></details>
+<% } %></div>
 <% if(roles[role]){ %><p class="lead"><%=skills[role]%></p><%-include('roles')%><% } %>
 <div class="line tools"><div class="filters"><% for(const type of ['전체',...types]){ %><button aria-pressed="<%=type==='전체'%>" data-filter="<%=type%>"><%=type%></button><% } %></div>
 <div class="views"><button aria-label="그리드 보기" aria-pressed="true"><svg width="20" height="20" fill="currentColor"><rect x="1" y="1" width="8" height="8" rx="1"/><rect x="11" y="1" width="8" height="8" rx="1"/><rect x="1" y="11" width="8" height="8" rx="1"/><rect x="11" y="11" width="8" height="8" rx="1"/></svg></button>
@@ -54,7 +54,7 @@
 <% if(p.repo){ %><a href="<%=p.repo%>">공개 저장소 ↗</a><% } %>
 <% if(p.inquiry||p.sale){ %><a class="pill" href="/contact?project=<%=p.slug%>"><%=p.sale?'구매·제작':'제작'%> 문의 ↗</a><% } %></div>
 <% for(const k in fields)if(p[k]){ %><h3><%=fields[k]%></h3><p class="body"><%=p[k]%></p><% } %>
-<% if(p.screen){ %><img class="screen" loading="lazy" src="<%=p.screen%>" alt="<%=p.name%> 사용 화면"><% } %>
+<%-include('screens')%>
 <% for(const k in roles)if(p[k]&&!p[k+"Hidden"]){ %><h3><a href="/<%=k%>"><%=roles[k]%> ↗</a></h3><p><%=p[k]%></p><% if(p[k+'Result']){ %><p class="outcome"><%=p[k+'Result']%></p><% } %><% } %>
 <% if(p.sample||p.slug==='studio'){ %><aside>AI를 활용해 제작한 <%=p.sample?'예시 콘텐츠와 데모입니다. 실제 운영 실적과 무관합니다.':'사이트입니다. 개발 범위는 갤러리, CMS, 문의 및 구독 관리입니다.'%></aside><% } %>
 <% } }else{ %><h1><%=title%></h1><%-include('pages')%><% } %>

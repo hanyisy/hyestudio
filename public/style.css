@@ -720,3 +720,263 @@ meter::-webkit-meter-optimum-value {
   color: #2845be;
   font-weight: 550;
 }
+
+/* Keep the role navigation separate from the type buttons. */
+.gallery-title,
+.dash-head,
+.breakdown dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.gallery-title {
+  flex-wrap: wrap;
+}
+.role-menu {
+  position: relative;
+}
+.role-menu summary {
+  margin: 0;
+  padding: 10px 0;
+  background: none;
+  color: #414145;
+  font-size: 15px;
+  display: list-item;
+}
+.role-menu .links {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 3;
+  background: white;
+  margin: 0;
+  display: grid;
+  gap: 0;
+  width: 194px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+.role-menu a {
+  padding: 13px 16px;
+}
+.reel:is(.poster, .player)::before,
+.reel:is(.poster, .player)::after {
+  display: none;
+}
+.reel.poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.48);
+}
+.reel.player {
+  padding: 0;
+  min-height: 0;
+  background: #101222;
+}
+.reel video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  max-width: 124.44vh;
+  align-self: center;
+  background: #101222;
+}
+.narrow.experience {
+  max-width: 1000px;
+}
+.experience .skills,
+.dash-grid,
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 5%;
+}
+.experience .skills {
+  margin: 44px 0 58px;
+}
+.skills h3 {
+  margin: 0 0 10px;
+}
+.skills a:hover {
+  color: #3450ff;
+}
+.experience .entry {
+  display: grid;
+  grid-template-columns: 23% minmax(0, 1fr);
+  gap: 5%;
+  padding: 32px 0;
+  margin: 0;
+}
+.entry small {
+  margin-bottom: 8px;
+}
+.entry p {
+  margin-top: 12px;
+}
+.entry .stack {
+  font-size: 14px;
+  color: #686871;
+}
+.entry strong {
+  display: block;
+  margin-top: 16px;
+  line-height: 1.6;
+}
+.shots {
+  align-items: start;
+  gap: 22px;
+}
+.shots.devices {
+  grid-template-columns: 2fr 1fr;
+}
+.shots figure {
+  margin: 0;
+  min-width: 0;
+}
+.shots figure:only-child {
+  grid-column: 1/-1;
+}
+.shots figcaption {
+  color: #52525a;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+.narrow.dashboard {
+  max-width: 1180px;
+}
+.dashboard .dash-head {
+  display: flex;
+  flex-wrap: wrap;
+}
+.dash-head label {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 12px;
+  margin: 0;
+}
+.dash-head select {
+  margin: 0;
+  padding: 10px;
+}
+.dashboard h2 {
+  font-size: 21px;
+}
+.dashboard p {
+  font-size: 15px;
+}
+.dashboard .metrics {
+  margin: 18px 0 42px;
+}
+.metrics span {
+  display: block;
+  margin-top: 8px;
+  color: #314acb;
+  font-size: 14px;
+}
+.dash-grid section,
+.breakdown section {
+  border-top: 1px solid #ddd;
+  padding: 24px 0 8px;
+}
+.trend svg {
+  display: block;
+  width: 100%;
+  color: #3450ff;
+  margin-top: 16px;
+}
+.trend:nth-child(even) svg {
+  color: #29293e;
+}
+.trend dl {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+  font-size: clamp(11px, 1.2vw, 14px);
+  margin: 0;
+}
+.dashboard dt,
+.experiments time {
+  color: #606064;
+}
+.dashboard dd {
+  margin: 0;
+  font-weight: 600;
+}
+.trend dd {
+  margin-top: 6px;
+}
+.breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4%;
+  margin-top: 32px;
+}
+.breakdown dl div {
+  margin: 12px 0;
+}
+.criteria p {
+  margin-bottom: 12px;
+}
+.experiments h2 {
+  margin: 44px 0 18px;
+}
+.experiments div {
+  display: grid;
+  grid-template-columns: 18% 1fr 34%;
+  gap: 14px;
+  border-top: 1px solid #ddd;
+  padding: 20px 0;
+}
+@media (max-width: 730px) {
+  .gallery-title {
+    align-items: start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .role-menu .links {
+    position: static;
+    width: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    border: 0;
+  }
+  .role-menu a {
+    padding: 6px 0;
+    font-size: 14px;
+  }
+  .gallery-title:has(.role-menu) + .tools {
+    margin-top: 10px;
+  }
+  .experience .skills,
+  .experience .entry,
+  .dash-grid,
+  .breakdown,
+  .experiments div,
+  .shots {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .entry small {
+    display: inline;
+    margin-right: 10px;
+  }
+  .experiments div {
+    gap: 8px;
+  }
+  .shots.devices {
+    grid-template-columns: 1fr;
+  }
+  .devices figure:nth-child(2) {
+    width: 72%;
+    justify-self: center;
+  }
+}

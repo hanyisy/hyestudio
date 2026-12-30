@@ -44,6 +44,7 @@ try {
     "style.css",
     "cover.webp",
     "toolaybox-demo.png",
+    "toolaybox-mobile.png",
     "inter.woff2",
     "kr.woff2",
     ...routes,

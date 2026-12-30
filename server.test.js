@@ -10,6 +10,7 @@ test("isolated studio", async (t) => {
     env: {
       ...process.env,
       ADMIN_PASSWORD: password,
+      COUNT_SESSIONS: "1",
       DB_FILE: ":memory:",
       PORT: "39194",
       SITE_URL: origin,
@@ -154,5 +155,72 @@ test("isolated studio", async (t) => {
       email: "test@example.org",
     });
     assert.doesNotMatch(await request("/sitemap.xml"), /frame|admin/);
+  });
+  await t.test("reel visibility and metadata in an isolated DB", async () => {
+    const reel = { section: "reel", id: "home" };
+    await request("/admin/content", 303, reel, admin);
+    assert.doesNotMatch(await request("/"), /class="reel/);
+    await request(
+      "/admin/content",
+      400,
+      { ...reel, video: "javascript:invalid" },
+      admin,
+    );
+    // Check generated markup only. No requests are sent to the reserved test hostname.
+    await request(
+      "/admin/content",
+      303,
+      {
+        ...reel,
+        enabled: "on",
+        video: "https://example.invalid/test.mp4",
+        image: "https://example.invalid/still.png",
+      },
+      admin,
+    );
+    assert.match(
+      await request("/"),
+      /<video controls playsinline muted preload="none"[^>]*poster=/,
+    );
+    assert.match(
+      await request("/admin", 200, null, admin),
+      /방문 세션 [1-9]/,
+    );
+  });
+  await t.test("optional project media, SEO and ordering", async () => {
+    const item = {
+      slug: "visual",
+      type: "도구",
+      name: "테스트",
+      body: "설명",
+      summary: "소개",
+      status: "베타",
+      published: "on",
+      indexable: "on",
+      seoTitle: "고유 제목",
+      description: "고유 설명",
+    };
+    await request("/admin", 303, item, admin);
+    const plain = await request("/projects/visual");
+    assert.doesNotMatch(plain, /class="screens"/);
+    assert.match(plain, /<title>고유 제목/);
+    assert.match(plain, /name="description" content="고유 설명"/);
+    assert.match(await request("/sitemap.xml"), /projects\/visual/);
+    await request(
+      "/admin",
+      303,
+      {
+        ...item,
+        existing: "1",
+        media_comparison:
+          "https://example.invalid/a | 변경 전 | 기존\nhttps://example.invalid/b | 변경 후 | 개선",
+      },
+      admin,
+    );
+    assert.match(await request("/projects/visual"), /변경 전[\s\S]+변경 후/);
+    assert.equal(
+      (await request("/projects/toolaybox")).match(/class="screen"/g)?.length,
+      1,
+    );
   });
 });
