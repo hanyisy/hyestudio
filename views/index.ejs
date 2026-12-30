@@ -10,6 +10,12 @@
 <main class="wrap <%=gallery&&!notice?'':'narrow'%>">
 <% if(notice){ %><h2><%=notice%></h2><a href="/">갤러리로 돌아가기 →</a>
 <% }else if(gallery){ %>
+<% if(path === "/"){ %>
+<section class="reel" aria-label="소개 영상">
+  <strong>Studio Reel</strong>
+  <span>영상 준비 중</span>
+</section>
+<% } %>
 <h1><%=title%><sup><%=String(items.length).padStart(2,'0')%></sup></h1>
 <% if(roles[role]){ %><%-include('roles')%><% } %>
 <div class="line tools"><div class="filters"><% for(const type of ['전체',...types]){ %><button aria-pressed="<%=type==='전체'%>" data-filter="<%=type%>"><%=type%></button><% } %></div>
