@@ -1,0 +1,1 @@
+exclude: [README.md, server.js, server.test.js, projects.js, build.js, package.json, package-lock.json, views, public, node_modules, data]

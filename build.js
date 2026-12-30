@@ -81,6 +81,7 @@ try {
     }
     await mkdir("docs/" + file, { recursive: true });
     await writeFile("docs/" + file + "/index.html", html);
+    if (!file) await writeFile("index.html", html.replace("<head>", '<head><base href="./docs/">'));
   }
   await writeFile("docs/.nojekyll", "");
   await copyFile(
