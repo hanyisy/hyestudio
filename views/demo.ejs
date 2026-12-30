@@ -1,0 +1,7 @@
+<h2>체험용 데모</h2>
+<% if(p.slug==='toolaybox'){ %><textarea id="words" aria-label="글자 수 세기" placeholder="텍스트를 입력하세요"></textarea><p id="count" aria-live="polite">0자</p>
+<% }else if(p.slug==='frame'){ %><button id="layout">열 수 변경</button><div id="frames"><% for(let i=0;i<4;i++){ %><%-include('art',{item:p})%><% } %></div>
+<% }else if(p.slug==='front-ad'){ %><select id="topic" aria-label="게시판"><option>매체</option><option>제작</option></select><article><details open><summary>검색 광고는 어떻게 시작하나요?</summary><p>고객이 검색할 키워드를 적고 목적에 맞는 방문 페이지를 연결해 보세요.</p></details></article><article hidden><details open><summary>배너 시안 비교하기</summary><p>문구는 그대로 두고 배경색만 바꿔 클릭률을 비교해 보세요.</p></details></article>
+<% }else if(p.slug==='moss'){ %><%-include('art',{item:p})%><h2 id="timer">60초</h2><button id="breathe">호흡 시작</button>
+<% }else{ %><div id="palette"></div><button id="colors">새 조합 만들기</button><% } %>
+<p><a href="/projects/<%=p.slug%>">사례 보기 →</a></p>

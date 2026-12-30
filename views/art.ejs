@@ -1,0 +1,4 @@
+<div class="art <%= item.slug %>">
+<% if(item.image){ %><img src="<%=item.image%>" alt=""><% } %>
+<% if(['frame','moss','studio','tone'].includes(item.slug)){ %><span><%=item.name%></span><% } %>
+</div>

@@ -1,0 +1,15 @@
+<h2>프로젝트 관리</h2>
+<% for(const x of [{},...projects]){ %><details><summary><%=x.name||'+ 프로젝트 등록'%></summary><form method="post">
+<% if(x.slug){ %><input type="hidden" name="existing" value="1"><a href="/admin/preview/<%=x.slug%>">저장된 내용 미리보기 ↗</a><% } %>
+<label>URL ID<input name="slug" pattern="[a-z0-9-]+" required value="<%=x.slug%>" <%=x.slug?'readonly':''%>></label>
+<% for(const [key,label] of Object.entries({name:'이름',summary:'소개 및 검색 설명',status:'상태',order:'순서',image:'이미지 URL',link:'사이트 URL'})){ %>
+<label><%=label%><input name="<%=key%>" value="<%=x[key]%>" type="<%=key==='order'?'number':'text'%>"></label><% } %>
+<select name="type"><% for(const t of types){ %><option <%=t===x.type?'selected':''%>><%=t%></option><% } %></select>
+<% for(const k in {body:1,...roles}){ %><label><%=roles[k]||'상세 내용'%><textarea name="<%=k%>"><%=x[k]%></textarea></label>
+<% if(roles[k]){ %><label><%=roles[k]%> 순서<input type="number" name="<%=k%>Order" value="<%=x[k+'Order']%>"></label><% } %><% } %>
+<% for(const [k,label] of Object.entries({published:'공개',sample:'예시',indexable:'색인 허용',sale:'구매 문의'})){ %><label><input type="checkbox" name="<%=k%>" <%=x[k]?'checked':''%>><%=label%></label><% } %>
+<button class="pill">저장</button></form></details><% } %>
+<h2>문의</h2><% for(const i of inbox){ %><details><summary><%=i.kind%> · <%=i.project%> · <%=i.status%></summary><p><%=i.email%> · <%=i.created%></p><p><%=i.message%></p><form method="post"><input type="hidden" name="id" value="<%=i.id%>"><select name="status"><% for(const s of states){ %><option <%=s===i.status?'selected':''%>><%=s%></option><% } %></select><button>저장</button></form></details><% } %>
+<h2>구독</h2><% for(const s of subs){ %><p><%=s.email%> · <%=s.status%> · <%=s.created%></p><% } %>
+<h2>활동 집계</h2><% for(const s of stats){ %><p><%=s.kind%> · <%=s.item%> · <%=s.n%></p><% } %>
+<% if(mail){ %><h2>신규 프로젝트 소식 발송</h2><form method="post" action="/admin/announce"><select name="slug" required><% for(const x of list.filter(x=>!x.sample)){ %><option value="<%=x.slug%>"><%=x.name%></option><% } %></select><label><input type="checkbox" name="confirm" required> 확인된 모든 구독자에게 이메일 발송</label><button class="pill">발송</button></form><% } %>
