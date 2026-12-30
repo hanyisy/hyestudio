@@ -5,7 +5,18 @@ import { mkdirSync, existsSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import nodemailer from "nodemailer";
 import { roles, seed, types } from "./projects.js";
-if (existsSync(".env")) process.loadEnvFile();
+import {
+  topics,
+  fields,
+  cases,
+  careers,
+  promo,
+  skills,
+  active,
+} from "./content.js";
+const preview = process.env.STATIC_PREVIEW === "1";
+if (!preview && process.env.DB_FILE !== ":memory:" && existsSync(".env"))
+  process.loadEnvFile();
 const {
   PORT = 3000,
   SITE_URL,
@@ -30,7 +41,32 @@ const run = (sql, ...params) => db.prepare(sql).run(...params);
 const all = (sql, ...params) => db.prepare(sql).all(...params);
 const save = (p) =>
   run("INSERT OR REPLACE INTO projects VALUES(?,?)", p.slug, JSON.stringify(p));
-if (!all("SELECT slug FROM projects").length) seed.forEach(save);
+db.exec(`CREATE TABLE IF NOT EXISTS content(section TEXT,id TEXT,json TEXT,PRIMARY KEY(section,id));
+CREATE TABLE IF NOT EXISTS preferences(token TEXT PRIMARY KEY,choices TEXT);
+CREATE TABLE IF NOT EXISTS initialized(version INTEGER PRIMARY KEY)`);
+if (!all("SELECT * FROM initialized").length) {
+  if (!all("SELECT slug FROM projects").length)
+    seed.forEach((p) => save({ ...p, ...cases[p.slug] }));
+  run("INSERT INTO initialized VALUES(1)");
+}
+const settings = (section, defaults) => {
+  const entries = all("SELECT json FROM content WHERE section=?", section).map(
+    (x) => JSON.parse(x.json),
+  );
+  return [
+    ...entries,
+    ...defaults.filter((x) => !entries.some((y) => y.id === x.id)),
+  ];
+};
+const choices = (b) => topics.flatMap((_, i) => (b["topic" + i] ? [i] : []));
+const preferences = (token) =>
+  JSON.parse(
+    all("SELECT choices FROM preferences WHERE token=?", token)[0]?.choices ||
+      "[0]",
+  );
+const safeUrl = (v) =>
+  !v || (/^https:\/\//.test(v) && URL.canParse(v) && !/[\s\\]/.test(v));
+
 const log = (kind, item = "") =>
   run("INSERT INTO events(kind,item) VALUES(?,?)", kind, item);
 const pages = {
@@ -49,7 +85,9 @@ const kinds = [
   "브랜드 홈페이지 제작",
   "서비스 제작",
   "협업 제안",
+  "기타 문의",
   "구매·커스텀",
+  "솔루션 라이선스 구매",
 ];
 const states = ["신규", "확인", "답변", "종료"];
 const app = express();
@@ -75,6 +113,7 @@ const limit = rateLimit({
 });
 app.use((q, r, next) => {
   r.set("Referrer-Policy", "no-referrer");
+  if (q.method === "POST" && !q.body) return r.sendStatus(400);
   if (q.method === "POST") {
     if (
       q.headers["sec-fetch-site"] === "cross-site" ||
@@ -108,11 +147,33 @@ app.use(
 );
 app.use((q, r, next) => {
   const projects = all("SELECT json FROM projects")
-    .map((row) => JSON.parse(row.json))
+    .map((row) => {
+      const p = JSON.parse(row.json);
+      // Untouched legacy examples can use new case copy without rewriting stored records.
+      return p.sample && !p.existing ? { ...cases[p.slug], ...p } : p;
+    })
     .sort((a, b) => a.order - b.order);
   q.projects = projects;
   const list = projects.filter((p) => p.published);
+  const banners = settings(
+    "banner",
+    list.some((p) => p.slug === "frame" && p.sample) ? [promo] : [],
+  );
+  const history = settings("career", careers);
   r.locals = {
+    preview,
+    topics,
+    fields,
+    skills: {
+      ...skills,
+      ...Object.fromEntries(settings("skill", []).map((x) => [x.id, x.name])),
+    },
+    banners,
+    history,
+    active,
+    blocked: settings("kind", [])
+      .filter((x) => !x.enabled)
+      .map((x) => x.id),
     roles,
     types,
     base,
@@ -150,7 +211,7 @@ app.get("/sitemap.xml", (q, r) => {
   const paths = [
     ...Object.keys(pages).filter((x) => x != "/admin"),
     ...r.locals.list
-      .filter((p) => p.indexable)
+      .filter((p) => p.indexable && !p.sample)
       .map((p) => "/projects/" + p.slug),
   ];
   r.type("xml").send(
@@ -159,19 +220,45 @@ app.get("/sitemap.xml", (q, r) => {
       "</urlset>",
   );
 });
-app.get(["/projects/:slug", "/demo/:slug", "/out/:slug"], (q, r, next) => {
-  const p = r.locals.list.find((x) => x.slug === q.params.slug);
-  if (!p) return next();
-  if (q.path.startsWith("/out/")) {
-    if (!p.link) return next();
-    log("외부 이동", p.slug);
-    return r.redirect(p.link);
+// Optional session estimate. No persistent identifier or raw referrer is recorded.
+function visit(q, r, next) {
+  if (process.env.COUNT_SESSIONS === "1" && !preview && q.method === "GET") {
+    if (!/(?:^|; *)studio_seen=1(?:;|$)/.test(q.headers.cookie || ""))
+      log("방문 세션");
+    r.cookie("studio_seen", "1", {
+      maxAge: 1800000,
+      httpOnly: true,
+      sameSite: "lax",
+      secure: base.startsWith("https:"),
+    });
   }
-  const demo = q.path.startsWith("/demo/");
-  if (demo && !seed.slice(0, 5).some((x) => x.slug === p.slug)) return next();
-  log(demo ? "데모" : "상세", p.slug);
-  r.render("index", { p, title: p.name, privatePage: demo || !p.indexable });
-});
+  next();
+}
+app.get(
+  ["/projects/:slug", "/demo/:slug", "/out/:slug"],
+  visit,
+  (q, r, next) => {
+    const p = r.locals.list.find((x) => x.slug === q.params.slug);
+    if (!p) return next();
+    if (q.path.startsWith("/out/") && q.query.demo === "1" && p.demo) {
+      log("데모", p.slug);
+      return r.redirect(p.demo);
+    }
+    if (q.path.startsWith("/out/")) {
+      if (!p.link) return next();
+      log("외부 이동", p.slug);
+      return r.redirect(p.link);
+    }
+    const demo = q.path.startsWith("/demo/");
+    if (demo && !seed.slice(0, 5).some((x) => x.slug === p.slug)) return next();
+    log(demo ? "데모" : "상세", p.slug);
+    r.render("index", {
+      p,
+      title: p.name,
+      privatePage: demo || p.sample || !p.indexable,
+    });
+  },
+);
 app.post("/contact", (q, r) => {
   const { kind, project, email, message, consent } = q.body;
   const p = r.locals.list.find((x) => x.slug === project);
@@ -181,8 +268,10 @@ app.post("/contact", (q, r) => {
     !message?.trim() ||
     message.length > 3000 ||
     !kinds.includes(kind) ||
+    r.locals.blocked.includes(kind) ||
+    (p && !p.sale && !p.inquiry) ||
     (project && !p) ||
-    (kind === kinds.at(-1) && !p?.sale)
+    (kinds.slice(-2).includes(kind) && !p?.sale)
   )
     return bad(r);
   run(
@@ -201,6 +290,9 @@ function valid(value) {
   );
 }
 app.post("/subscribe", async (q, r) => {
+  const picked = choices(q.body);
+  if (q.body.settings && !picked.length) return bad(r);
+  const suffix = "?topics=" + (picked.length ? picked : [0]).join(",");
   const email = q.body.email?.trim().toLowerCase();
   if (!valid(email) || !q.body.consent) return bad(r);
   if (!mail) {
@@ -210,7 +302,7 @@ app.post("/subscribe", async (q, r) => {
       "test-" + token,
       token,
     );
-    return r.render("index", { token, privatePage: true });
+    return r.render("index", { token: token + suffix, privatePage: true });
   }
   run(
     "INSERT OR IGNORE INTO subs(email,token,status) VALUES(?,?,'대기')",
@@ -224,7 +316,7 @@ app.post("/subscribe", async (q, r) => {
     from: MAIL_FROM,
     to: email,
     subject: "Hye Studio 구독 관리",
-    text: "구독 확인 또는 해지 " + base + "/manage/" + token,
+    text: "구독 확인 또는 해지 " + base + "/manage/" + token + suffix,
   });
   notice(r, "이메일로 보낸 링크에서 구독을 확인하거나 해지하세요.");
 });
@@ -232,20 +324,43 @@ app.get("/manage/:token", (q, r) => {
   r.set("Cache-Control", "no-store");
   const [sub] = all("SELECT status FROM subs WHERE token=?", q.params.token);
   if (!sub) return notice(r, "유효하지 않은 링크입니다.", 404);
-  r.render("index", { title: "Subscribe", sub, privatePage: true });
+  r.render("index", {
+    title: "Subscribe",
+    sub,
+    checked:
+      sub.status !== "구독" && typeof q.query.topics === "string"
+        ? q.query.topics.split(",").map(Number)
+        : preferences(q.params.token),
+    privatePage: true,
+  });
 });
 app.post("/manage/:token", (q, r) => {
-  const status = q.body.action === "confirm" ? "구독" : "해지";
+  const [old] = all(
+    "SELECT status,email FROM subs WHERE token=?",
+    q.params.token,
+  );
+  const picked = choices(q.body);
   if (
-    !run(
-      "UPDATE subs SET status=?,created=CURRENT_TIMESTAMP WHERE token=? AND status<>?",
-      status,
-      q.params.token,
-      status,
-    ).changes
+    !old ||
+    !["confirm", "cancel"].includes(q.body.action) ||
+    (q.body.settings && q.body.action === "confirm" && !picked.length)
   )
     return bad(r);
-  log(status);
+  const status = q.body.action === "confirm" ? "구독" : "해지";
+  if (status === "구독")
+    run(
+      "INSERT OR REPLACE INTO preferences VALUES(?,?)",
+      q.params.token,
+      JSON.stringify(picked.length ? picked : [0]),
+    );
+  if (status !== old.status) {
+    run(
+      "UPDATE subs SET status=?,created=CURRENT_TIMESTAMP WHERE token=?",
+      status,
+      q.params.token,
+    );
+    log(valid(old.email) ? status : "테스트 " + status);
+  }
   notice(r, "구독 상태가 변경되었습니다. 현재 상태는 " + status + "입니다.");
 });
 app.get("/admin/preview/:slug", (q, r, next) => {
@@ -255,13 +370,18 @@ app.get("/admin/preview/:slug", (q, r, next) => {
 });
 app.post("/admin/announce", async (q, r) => {
   const p = r.locals.list.find((x) => x.slug === q.body.slug && !x.sample);
-  if (!mail || !p || !q.body.confirm) return bad(r);
+  if (!mail || !p || !q.body.confirm || !topics[Number(q.body.topic ?? 0)])
+    return bad(r);
   let sent = 0,
     failed = 0;
   for (const { email, token } of all(
     "SELECT email,token FROM subs WHERE status='구독'",
   )) {
-    if (!valid(email)) continue;
+    if (
+      !valid(email) ||
+      !preferences(token).includes(Number(q.body.topic ?? 0))
+    )
+      continue;
     try {
       await mail.sendMail({
         from: MAIL_FROM,
@@ -282,6 +402,56 @@ app.post("/admin/announce", async (q, r) => {
   }
   notice(r, "발송 " + sent + "건, 실패 " + failed + "건");
 });
+app.post("/admin/content", (q, r) => {
+  const { section, id, ...v } = q.body;
+  if (section === "unsubscribe") {
+    if (
+      !id ||
+      v.confirm !== "on" ||
+      !run(
+        "UPDATE subs SET status='해지', created=CURRENT_TIMESTAMP WHERE rowid=? AND status='구독'",
+        id,
+      ).changes
+    )
+      return bad(r);
+    log("관리자 해지");
+    return r.redirect(303, "/admin");
+  }
+  if (section === "delete") {
+    if (q.body.confirm !== id || !q.projects.some((p) => p.slug === id))
+      return bad(r);
+    run("DELETE FROM projects WHERE slug=?", id);
+  } else {
+    if (
+      !["career", "banner", "kind", "skill"].includes(section) ||
+      (section === "skill" && !Object.hasOwn(roles, id)) ||
+      (section === "kind"
+        ? !kinds.includes(id)
+        : !v.name?.trim() || !/^[-a-z0-9]+$/.test(id))
+    )
+      return bad(r);
+    if (
+      !id ||
+      (section === "banner" &&
+        ((v.mobile && !v.image) || (v.image && !v.alt?.trim())))
+    )
+      return bad(r);
+    if (
+      ![v.image, v.mobile].every(safeUrl) ||
+      (!safeUrl(v.url) && !/^\/(projects|demo)\/[a-z0-9-]+$/.test(v.url)) ||
+      (v.start && v.end && v.start > v.end)
+    )
+      return bad(r);
+    run(
+      "INSERT OR REPLACE INTO content VALUES(?,?,?)",
+      section,
+      id,
+      JSON.stringify({ ...v, id, order: Number(v.order) || 0 }),
+    );
+  }
+  log(section, id);
+  r.redirect(303, "/admin");
+});
 app.post("/admin", (q, r) => {
   const b = q.body;
   if (b.id) {
@@ -296,6 +466,8 @@ app.post("/admin", (q, r) => {
       !b.summary ||
       !b.body ||
       !b.status ||
+      ![b.demo, b.repo, b.detail, b.share].every(safeUrl) ||
+      (b.screen !== "/toolaybox-demo.png" && !safeUrl(b.screen)) ||
       ![b.image, b.link].every(
         (x) =>
           !x ||
@@ -320,13 +492,34 @@ app.get("/admin", (q, r) =>
   r.render("index", {
     privatePage: true,
     projects: q.projects,
+    deliveries: all(
+      "SELECT kind,item,created FROM events WHERE kind IN ('소식 발송','발송 오류') ORDER BY rowid DESC LIMIT 100",
+    ),
     inbox: all("SELECT * FROM inbox ORDER BY id DESC"),
-    subs: all("SELECT email,status,created FROM subs"),
+    totals: all(
+      "SELECT sum(kind<>'방문 세션') views,sum(kind='방문 세션') visits FROM events WHERE kind IN ('페이지','상세','데모','방문 세션')",
+    )[0],
+    subs: all(
+      "SELECT subs.rowid AS id,email,status,created,choices FROM subs LEFT JOIN preferences USING(token)",
+    ),
     stats: all("SELECT kind,item,count(*) n FROM events GROUP BY kind,item"),
   }),
 );
-app.get(Object.keys(pages), (q, r) => {
+app.get("/banner/:id", (q, r, next) => {
+  const x = active(r.locals.banners).find((b) => b.id === q.params.id);
+  if (!x?.url) return next();
+  log("배너 클릭", x.id);
+  r.redirect(x.url);
+});
+app.get(Object.keys(pages), visit, (q, r) => {
   log("페이지", q.path);
+  const host = URL.canParse(q.headers.referer)
+    ? new URL(q.headers.referer).hostname
+    : "";
+  if (host && host !== q.hostname)
+    log("유입", /google|naver|bing|daum/.exec(host)?.[0] || "기타");
+  if (q.path === "/")
+    for (const x of active(r.locals.banners)) log("배너 제공", x.id);
   r.render("index", {
     sent: q.query.sent === "1",
     stats: all(

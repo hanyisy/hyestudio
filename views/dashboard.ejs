@@ -1,0 +1,16 @@
+<p class="warning">디자인 검수용 가상 데이터 · 실제 운영 성과가 아닙니다.</p>
+<label>집계 기간<select id="period"><option value="1">오늘</option><option value="7" selected>최근 7일</option><option value="30">최근 30일</option><option value="0">기록 없는 기간</option></select></label>
+<% for(const [days,n,v,total] of [[1,1,126,812],[7,6,709,812],[30,24,2430,812]]){ %>
+<section data-days="<%=days%>" <%=days===7?'':'hidden'%>>
+<div class="metrics">
+<% for(const [label,value] of Object.entries({'방문자':v,'페이지 조회':360*n,'서비스 이동':18*n,'데모 체험':31*n,'신규 구독':5*n,'누적 구독':total,'구독 전환율':(500*n/v).toFixed(1)+'%','문의 전환율':(300*n/v).toFixed(1)+'%'})){ %>
+<div><small><%=label%></small><strong><%=value%></strong></div><% } %></div>
+<h3>프로젝트별 조회 비교</h3>
+<% list.slice(0,6).forEach((x,i)=>{ %><label><%=x.name%> · <%=(60-i*9)*n%>회<meter min="0" max="60" value="<%=60-i*9%>"></meter></label><% }) %>
+<h3>검색 유입</h3><p>Google <%=43*n%> · 네이버 <%=25*n%> · Bing <%=4*n%></p>
+<p>노출 <%=1800*n%> · 클릭 <%=72*n%> · CTR 4%</p>
+<h3>배너 반응</h3><p>노출 <%=160*n%> · 클릭 <%=8*n%> · 클릭률 5%</p>
+<h3>문의 접수</h3><p>제작 <%=n%> · 협업 <%=n%> · 채용 <%=n%> · 그 외 0</p>
+<h3>개선 실험 기록</h3><p>예시 · 구독 버튼을 상세 본문 끝으로 이동한 두 그룹을 비교했습니다. 구독 전환율은 2.8%에서 3.2%로 변했습니다. 다음 실험에서는 모바일 유입을 분리합니다.</p>
+</section><% } %>
+<p id="noStats" hidden>이 기간에는 집계된 기록이 없습니다.</p>

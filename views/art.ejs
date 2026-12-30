@@ -1,4 +1,4 @@
 <div class="art <%= item.slug %>">
-<% if(item.image){ %><img src="<%=item.image%>" alt=""><% } %>
-<% if(['frame','moss','studio','tone'].includes(item.slug)){ %><span><%=item.name%></span><% } %>
+<% if(item.image){ %><img src="<%=item.image%>" loading="lazy" alt="<%=item.alt||item.name+' 대표 이미지'%>"><% } %>
+<% if(!item.image||['frame','moss','studio','tone'].includes(item.slug)){ %><span><%=item.name%></span><% } %>
 </div>

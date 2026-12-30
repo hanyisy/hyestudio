@@ -1,0 +1,7 @@
+<% for(const b of active(banners)){ %>
+<section class="promo">
+<% if(b.image){ %><picture><% if(b.mobile){ %><source media="(max-width:730px)" srcset="<%=b.mobile%>"><% } %><img src="<%=b.image%>" alt="<%=b.alt||b.name%>"></picture><% } %>
+<div><small><%=b.sample?'예시 배너 · ':''%><%=b.name%></small><strong><%=b.body%></strong></div>
+<% if(b.url){ %><a href="<%=preview?b.url:'/banner/'+b.id%>" aria-label="<%=b.name%> 자세히 보기">자세히 보기 ↗</a><% } %>
+</section>
+<% } %>

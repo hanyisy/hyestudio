@@ -1,11 +1,81 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
 <title>Analytics — Hye Studio</title>
 <meta name="description" content="Analytics · Hye Studio의 웹 서비스, 디자인, 도구와 실험 프로젝트">
-<link rel="canonical" href="https://hanyisy.github.io/hyestudio/analytics">
-<link rel="stylesheet" href="../style.css"><script defer src="../app.js"></script></head><body>
+<meta property="og:title" content="Analytics — Hye Studio">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Analytics · Hye Studio의 웹 서비스, 디자인, 도구와 실험 프로젝트">
+<meta property="og:image" content="https://hanyisy.github.io/hyestudio/cover.webp">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://hanyisy.github.io/hyestudio/analytics"><meta property="og:url" content="https://hanyisy.github.io/hyestudio/analytics">
+<link rel="stylesheet" href="../style.css"><script defer src="../app.js"></script></head><body data-preview="true">
 
 <header><div class="wrap line"><a class="brand" href="../"><svg width="36" height="32" viewBox="0 0 36 32" fill="currentColor"><path d="M0 31L8 1H16L13 12H18L21 1H29L21 31H13L16 20H11L8 31ZM24 31L29 12H36L31 31Z"/></svg>Hye Studio</a>
 <nav><a class="" href="../projects/">프로젝트</a><a href="../experience/">경력·역량</a><a href="../analytics/">운영 성과</a><a href="../subscribe/">소식 구독</a></nav>
 <a class="pill" href="../contact/">문의하기 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17L17 3M4 3H17V16"/></svg></a></div></header>
 <main class="wrap narrow">
-<h1>Analytics</h1><p>GitHub Pages 미리보기에서는 문의 접수, 구독 및 실시간 통계를 지원하지 않습니다.</p><a href="../">갤러리로 돌아가기 →</a></main><footer class="wrap line"><strong>© Hye Studio</strong><a href="../experience/">경력·역량 ↗</a><a href="../subscribe/">소식 구독 ↗</a><a href="../contact/">문의하기 ↗</a></footer></body></html>
+<h1>Analytics</h1><p class="warning">디자인 검수용 가상 데이터 · 실제 운영 성과가 아닙니다.</p>
+<label>집계 기간<select id="period"><option value="1">오늘</option><option value="7" selected>최근 7일</option><option value="30">최근 30일</option><option value="0">기록 없는 기간</option></select></label>
+
+<section data-days="1" hidden>
+<div class="metrics">
+
+<div><small>방문자</small><strong>126</strong></div>
+<div><small>페이지 조회</small><strong>360</strong></div>
+<div><small>서비스 이동</small><strong>18</strong></div>
+<div><small>데모 체험</small><strong>31</strong></div>
+<div><small>신규 구독</small><strong>5</strong></div>
+<div><small>누적 구독</small><strong>812</strong></div>
+<div><small>구독 전환율</small><strong>4.0%</strong></div>
+<div><small>문의 전환율</small><strong>2.4%</strong></div></div>
+<h3>프로젝트별 조회 비교</h3>
+<label>ToolayBox · 60회<meter min="0" max="60" value="60"></meter></label><label>Frame · 51회<meter min="0" max="60" value="51"></meter></label><label>Front_ad · 42회<meter min="0" max="60" value="42"></meter></label><label>Moss · 33회<meter min="0" max="60" value="33"></meter></label><label>Tone Lab · 24회<meter min="0" max="60" value="24"></meter></label><label>Hye Studio · 15회<meter min="0" max="60" value="15"></meter></label>
+<h3>검색 유입</h3><p>Google 43 · 네이버 25 · Bing 4</p>
+<p>노출 1800 · 클릭 72 · CTR 4%</p>
+<h3>배너 반응</h3><p>노출 160 · 클릭 8 · 클릭률 5%</p>
+<h3>문의 접수</h3><p>제작 1 · 협업 1 · 채용 1 · 그 외 0</p>
+<h3>개선 실험 기록</h3><p>예시 · 구독 버튼을 상세 본문 끝으로 이동한 두 그룹을 비교했습니다. 구독 전환율은 2.8%에서 3.2%로 변했습니다. 다음 실험에서는 모바일 유입을 분리합니다.</p>
+</section>
+<section data-days="7" >
+<div class="metrics">
+
+<div><small>방문자</small><strong>709</strong></div>
+<div><small>페이지 조회</small><strong>2160</strong></div>
+<div><small>서비스 이동</small><strong>108</strong></div>
+<div><small>데모 체험</small><strong>186</strong></div>
+<div><small>신규 구독</small><strong>30</strong></div>
+<div><small>누적 구독</small><strong>812</strong></div>
+<div><small>구독 전환율</small><strong>4.2%</strong></div>
+<div><small>문의 전환율</small><strong>2.5%</strong></div></div>
+<h3>프로젝트별 조회 비교</h3>
+<label>ToolayBox · 360회<meter min="0" max="60" value="60"></meter></label><label>Frame · 306회<meter min="0" max="60" value="51"></meter></label><label>Front_ad · 252회<meter min="0" max="60" value="42"></meter></label><label>Moss · 198회<meter min="0" max="60" value="33"></meter></label><label>Tone Lab · 144회<meter min="0" max="60" value="24"></meter></label><label>Hye Studio · 90회<meter min="0" max="60" value="15"></meter></label>
+<h3>검색 유입</h3><p>Google 258 · 네이버 150 · Bing 24</p>
+<p>노출 10800 · 클릭 432 · CTR 4%</p>
+<h3>배너 반응</h3><p>노출 960 · 클릭 48 · 클릭률 5%</p>
+<h3>문의 접수</h3><p>제작 6 · 협업 6 · 채용 6 · 그 외 0</p>
+<h3>개선 실험 기록</h3><p>예시 · 구독 버튼을 상세 본문 끝으로 이동한 두 그룹을 비교했습니다. 구독 전환율은 2.8%에서 3.2%로 변했습니다. 다음 실험에서는 모바일 유입을 분리합니다.</p>
+</section>
+<section data-days="30" hidden>
+<div class="metrics">
+
+<div><small>방문자</small><strong>2430</strong></div>
+<div><small>페이지 조회</small><strong>8640</strong></div>
+<div><small>서비스 이동</small><strong>432</strong></div>
+<div><small>데모 체험</small><strong>744</strong></div>
+<div><small>신규 구독</small><strong>120</strong></div>
+<div><small>누적 구독</small><strong>812</strong></div>
+<div><small>구독 전환율</small><strong>4.9%</strong></div>
+<div><small>문의 전환율</small><strong>3.0%</strong></div></div>
+<h3>프로젝트별 조회 비교</h3>
+<label>ToolayBox · 1440회<meter min="0" max="60" value="60"></meter></label><label>Frame · 1224회<meter min="0" max="60" value="51"></meter></label><label>Front_ad · 1008회<meter min="0" max="60" value="42"></meter></label><label>Moss · 792회<meter min="0" max="60" value="33"></meter></label><label>Tone Lab · 576회<meter min="0" max="60" value="24"></meter></label><label>Hye Studio · 360회<meter min="0" max="60" value="15"></meter></label>
+<h3>검색 유입</h3><p>Google 1032 · 네이버 600 · Bing 96</p>
+<p>노출 43200 · 클릭 1728 · CTR 4%</p>
+<h3>배너 반응</h3><p>노출 3840 · 클릭 192 · 클릭률 5%</p>
+<h3>문의 접수</h3><p>제작 24 · 협업 24 · 채용 24 · 그 외 0</p>
+<h3>개선 실험 기록</h3><p>예시 · 구독 버튼을 상세 본문 끝으로 이동한 두 그룹을 비교했습니다. 구독 전환율은 2.8%에서 3.2%로 변했습니다. 다음 실험에서는 모바일 유입을 분리합니다.</p>
+</section>
+<p id="noStats" hidden>이 기간에는 집계된 기록이 없습니다.</p>
+
+
+</main><footer class="wrap line"><strong>© Hye Studio</strong><a href="../experience/">경력·역량 ↗</a><a href="../subscribe/">소식 구독 ↗</a><a href="../contact/">문의하기 ↗</a></footer></body></html>

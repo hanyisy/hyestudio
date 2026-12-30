@@ -1,15 +1,38 @@
 <h2>프로젝트 관리</h2>
+<datalist id="statuses"><% for(const v of ['운영 중','베타','프로토타입','실험작','종료']){ %><option value="<%=v%>"><% } %></datalist>
 <% for(const x of [{},...projects]){ %><details><summary><%=x.name||'+ 프로젝트 등록'%></summary><form method="post">
 <% if(x.slug){ %><input type="hidden" name="existing" value="1"><a href="/admin/preview/<%=x.slug%>">저장된 내용 미리보기 ↗</a><% } %>
 <label>URL ID<input name="slug" pattern="[a-z0-9-]+" required value="<%=x.slug%>" <%=x.slug?'readonly':''%>></label>
-<% for(const [key,label] of Object.entries({name:'이름',summary:'소개 및 검색 설명',status:'상태',order:'순서',image:'이미지 URL',link:'사이트 URL'})){ %>
-<label><%=label%><input name="<%=key%>" value="<%=x[key]%>" type="<%=key==='order'?'number':'text'%>"></label><% } %>
+<% for(const [key,label] of Object.entries({name:'이름',summary:'소개 및 검색 설명',status:'상태',order:'순서',image:'이미지 URL',link:'사이트 URL',demo:'외부 데모 URL',repo:'공개 저장소 URL',detail:'상세 문서 URL',screen:'실제 화면 이미지 URL',alt:'대체 텍스트',seoTitle:'SEO 제목',description:'검색 설명',share:'공유 이미지 URL' })){ %>
+<label><%=label%><input <%=key==='status'?'list=statuses':''%> name="<%=key%>" value="<%=x[key]%>" type="<%=key==='order'?'number':'text'%>"></label><% } %>
 <select name="type"><% for(const t of types){ %><option <%=t===x.type?'selected':''%>><%=t%></option><% } %></select>
-<% for(const k in {body:1,...roles}){ %><label><%=roles[k]||'상세 내용'%><textarea name="<%=k%>"><%=x[k]%></textarea></label>
-<% if(roles[k]){ %><label><%=roles[k]%> 순서<input type="number" name="<%=k%>Order" value="<%=x[k+'Order']%>"></label><% } %><% } %>
-<% for(const [k,label] of Object.entries({published:'공개',sample:'예시',indexable:'색인 허용',sale:'구매 문의'})){ %><label><input type="checkbox" name="<%=k%>" <%=x[k]?'checked':''%>><%=label%></label><% } %>
-<button class="pill">저장</button></form></details><% } %>
+<% for(const k in {body:1,...fields,...roles}){ %><label><%=roles[k]||fields[k]||'상세 내용'%><textarea name="<%=k%>"><%=x[k]%></textarea></label>
+<% if(roles[k]){ %>
+<% for(const suffix of ['Hidden','Featured']){ %><label><input type="checkbox" name="<%=k+suffix%>" <%=x[k+suffix]?'checked':''%>><%=roles[k]%> <%=suffix==='Hidden'?'숨김':'대표'%></label><% } %><label><%=roles[k]%> 결과<input name="<%=k%>Result" value="<%=x[k+'Result']%>"></label><label><%=roles[k]%> 순서<input type="number" name="<%=k%>Order" value="<%=x[k+'Order']%>"></label><% } %><% } %>
+<% for(const [k,label] of Object.entries({published:'공개',sample:'예시',indexable:'색인 허용',sale:'구매 문의',inquiry:'제작 문의'})){ %><label><input type="checkbox" name="<%=k%>" <%=x[k]?'checked':''%>><%=label%></label><% } %>
+<button class="pill">저장</button></form>
+<% if(x.slug){ %><form action="/admin/content" method="post"><input type="hidden" name="section" value="delete"><input type="hidden" name="id" value="<%=x.slug%>"><label>삭제하려면 URL ID 입력<input required name="confirm"></label><button>프로젝트 삭제</button></form><% } %></details><% } %>
 <h2>문의</h2><% for(const i of inbox){ %><details><summary><%=i.kind%> · <%=i.project%> · <%=i.status%></summary><p><%=i.email%> · <%=i.created%></p><p><%=i.message%></p><form method="post"><input type="hidden" name="id" value="<%=i.id%>"><select name="status"><% for(const s of states){ %><option <%=s===i.status?'selected':''%>><%=s%></option><% } %></select><button>저장</button></form></details><% } %>
-<h2>구독</h2><% for(const s of subs){ %><p><%=s.email%> · <%=s.status%> · <%=s.created%></p><% } %>
-<h2>활동 집계</h2><% for(const s of stats){ %><p><%=s.kind%> · <%=s.item%> · <%=s.n%></p><% } %>
-<% if(mail){ %><h2>신규 프로젝트 소식 발송</h2><form method="post" action="/admin/announce"><select name="slug" required><% for(const x of list.filter(x=>!x.sample)){ %><option value="<%=x.slug%>"><%=x.name%></option><% } %></select><label><input type="checkbox" name="confirm" required> 확인된 모든 구독자에게 이메일 발송</label><button class="pill">발송</button></form><% } %>
+<h2>구독</h2><% for(const s of subs){ %><p><%=s.email%> · <%=JSON.parse(s.choices||"[0]").map(i=>topics[i]).join(", ")%> · <%=s.status%> · <%=s.created%></p>
+<% if(s.status==='구독'){ %><form action="/admin/content" method="post"><input type="hidden" name="section" value="unsubscribe"><input type="hidden" name="id" value="<%=s.id%>"><label><input type="checkbox" required name="confirm"> 해지 요청 확인</label><button>구독 해지</button></form><% } %><% } %>
+<h2>활동 집계</h2><p>조회 <%=totals.views||0%>회 · 방문 세션 <%=totals.visits||'집계 없음'%></p>
+<% for(const k of ['문의','구독']){const n=stats.filter(s=>s.kind===k).reduce((sum,s)=>sum+s.n,0)%>
+<p><%=k%> · <%=n%>건 · 조회 대비 <%=totals.views?(100*n/totals.views).toFixed(2)+'%':'기록 없음'%></p><% } %><% for(const s of stats){ %><p><%=s.kind%> · <%=s.item%> · <%=s.n%></p><% } %>
+<% if(mail){ %><h2>신규 프로젝트 소식 발송</h2><form method="post" action="/admin/announce"><select name="slug" required><% for(const x of list.filter(x=>!x.sample)){ %><option value="<%=x.slug%>"><%=x.name%></option><% } %></select><label><input type="checkbox" name="confirm" required> 해당 주제의 확인된 구독자에게 이메일 발송</label><select name="topic"><% topics.forEach((t,i)=>{ %><option value="<%=i%>"><%=t%></option><% }) %></select><button class="pill">발송</button></form><% } %><% for(const section of ['banner','career','kind']){
+const rows=section==='kind'?kinds.map(id=>({id,enabled:!blocked.includes(id)})):[{},...(section==='career'?history:banners)]
+%>
+<h2><%={banner:'홍보 배너',career:'경력·역량',kind:'문의 유형'}[section]%></h2>
+<% for(const x of rows){ %><details><summary><%=x.name||x.id||'+ 등록'%></summary>
+<form method="post" action="/admin/content"><input type="hidden" name="section" value="<%=section%>">
+<label>ID<input name="id" required value="<%=x.id%>" <%=x.id?'readonly':'pattern="[a-z0-9-]+"'%>></label>
+<% if(section!=='kind'){ %>
+<% for(const [key,label] of Object.entries({name:'제목',order:'순서',...(section==='career'?{period:'기간',stack:'기술',result:'성과'}:{image:'PC 이미지 HTTPS',mobile:'모바일 이미지 HTTPS',alt:'대체 텍스트',url:'연결 주소',start:'시작일 UTC',end:'종료일 UTC'})})){ %><label><%=label%><input type="<%=['start','end'].includes(key)?'date':key==='order'?'number':'text'%>" name="<%=key%>" value="<%=x[key]%>"></label><% } %>
+<label>내용<textarea name="body"><%=x.body%></textarea></label>
+<label><input type="checkbox" name="sample" <%=x.sample?'checked':''%>>예시</label><% } %>
+<label><input type="checkbox" name="enabled" <%=x.enabled?'checked':''%>>노출</label><button>저장</button></form></details>
+<% } } %>
+<h2>최근 발송 이력</h2><% for(const d of deliveries){ %><p><%=d.created%> · <%=d.item%> · <%=d.kind%></p><% } %>
+<h2>직무별 핵심 역량</h2>
+<% for(const k in roles){ %><form action="/admin/content" method="post">
+<input type="hidden" name="section" value="skill"><input type="hidden" name="id" value="<%=k%>">
+<label><%=roles[k]%><textarea name="name" required><%=skills[k]%></textarea></label><button>저장</button></form><% } %>

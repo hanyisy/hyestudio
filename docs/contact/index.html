@@ -1,11 +1,30 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
 <title>Contact — Hye Studio</title>
 <meta name="description" content="Contact · Hye Studio의 웹 서비스, 디자인, 도구와 실험 프로젝트">
-<link rel="canonical" href="https://hanyisy.github.io/hyestudio/contact">
-<link rel="stylesheet" href="../style.css"><script defer src="../app.js"></script></head><body>
+<meta property="og:title" content="Contact — Hye Studio">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Contact · Hye Studio의 웹 서비스, 디자인, 도구와 실험 프로젝트">
+<meta property="og:image" content="https://hanyisy.github.io/hyestudio/cover.webp">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://hanyisy.github.io/hyestudio/contact"><meta property="og:url" content="https://hanyisy.github.io/hyestudio/contact">
+<link rel="stylesheet" href="../style.css"><script defer src="../app.js"></script></head><body data-preview="true">
 
 <header><div class="wrap line"><a class="brand" href="../"><svg width="36" height="32" viewBox="0 0 36 32" fill="currentColor"><path d="M0 31L8 1H16L13 12H18L21 1H29L21 31H13L16 20H11L8 31ZM24 31L29 12H36L31 31Z"/></svg>Hye Studio</a>
 <nav><a class="" href="../projects/">프로젝트</a><a href="../experience/">경력·역량</a><a href="../analytics/">운영 성과</a><a href="../subscribe/">소식 구독</a></nav>
 <a class="pill" href="../contact/">문의하기 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17L17 3M4 3H17V16"/></svg></a></div></header>
 <main class="wrap narrow">
-<h1>Contact</h1><p>GitHub Pages 미리보기에서는 문의 접수, 구독 및 실시간 통계를 지원하지 않습니다.</p><a href="../">갤러리로 돌아가기 →</a></main><footer class="wrap line"><strong>© Hye Studio</strong><a href="../experience/">경력·역량 ↗</a><a href="../subscribe/">소식 구독 ↗</a><a href="../contact/">문의하기 ↗</a></footer></body></html>
+<h1>Contact</h1><h2>프로젝트 문의</h2>
+<p class="warning">입력 연습용입니다. 문의가 저장되거나 전송되지 않습니다.</p>
+<p>hello@example.com · 임시 주소</p>
+
+
+<form method="post" action="/contact">
+<label>관련 프로젝트<select name="project"><option value="">선택 안 함</option><option data-sale="true" value="frame" >Frame</option></select></label>
+<label>문의 유형<select required name="kind"><option data-sale="false">채용 제안</option><option data-sale="false">포트폴리오 제작</option><option data-sale="false">브랜드 홈페이지 제작</option><option data-sale="false">서비스 제작</option><option data-sale="false">협업 제안</option><option data-sale="false">기타 문의</option><option data-sale="true">구매·커스텀</option><option data-sale="true">솔루션 라이선스 구매</option></select></label>
+<label>답변받을 이메일<input required type="email" name="email"></label><label>요청 내용<textarea name="message" maxlength="3000" required></textarea></label>
+<label><input type="checkbox" name="consent" required> 문의 응대를 위한 이메일과 내용 저장에 동의합니다.</label><button class="pill">입력 확인</button></form>
+
+
+</main><footer class="wrap line"><strong>© Hye Studio</strong><a href="../experience/">경력·역량 ↗</a><a href="../subscribe/">소식 구독 ↗</a><a href="../contact/">문의하기 ↗</a></footer></body></html>

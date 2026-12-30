@@ -108,4 +108,51 @@ test("isolated studio", async (t) => {
       /현재 상태는 해지/,
     );
   });
+  await t.test("CMS content, availability, and deletion", async () => {
+    const banner = { section: "banner", id: "launch", name: "테스트" };
+    await request("/admin/content", 401, banner);
+    await request("/admin/content", 303, banner, admin);
+    assert.doesNotMatch(await request("/"), /class="promo"/);
+    await request(
+      "/admin/content",
+      303,
+      { ...banner, enabled: "on", start: "2099-01-01" },
+      admin,
+    );
+    assert.doesNotMatch(await request("/"), /class="promo"/);
+    await request(
+      "/admin/content",
+      303,
+      { ...banner, enabled: "on", url: "/projects/frame" },
+      admin,
+    );
+    await request("/banner/launch", 302);
+    await request(
+      "/admin/content",
+      303,
+      { section: "kind", id: "채용 제안" },
+      admin,
+    );
+    assert.doesNotMatch(await request("/contact"), /채용 제안/);
+    await request(
+      "/admin/content",
+      303,
+      { section: "career", id: "role", name: "테스트 이력", enabled: "on" },
+      admin,
+    );
+    assert.match(await request("/experience"), /테스트 이력/);
+    await request(
+      "/admin/content",
+      303,
+      { section: "delete", id: "new", confirm: "new" },
+      admin,
+    );
+    await request("/projects/new", 404);
+    await request("/subscribe", 400, {
+      settings: "1",
+      consent: "on",
+      email: "test@example.org",
+    });
+    assert.doesNotMatch(await request("/sitemap.xml"), /frame|admin/);
+  });
 });

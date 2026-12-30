@@ -8,6 +8,7 @@ const base = "https://hanyisy.github.io/hyestudio";
 const server = spawn(process.execPath, ["server.js"], {
   env: {
     PORT: "39195",
+    STATIC_PREVIEW: "1",
     DB_FILE: ":memory:",
     SITE_URL: base,
     CONTACT_EMAIL: "",
@@ -42,6 +43,7 @@ try {
     "app.js",
     "style.css",
     "cover.webp",
+    "toolaybox-demo.png",
     "inter.woff2",
     "kr.woff2",
     ...routes,
@@ -63,7 +65,7 @@ try {
     let html = (await response.text())
       .replace("/out/studio", "/")
       .replace(
-        /(href|src)="\/([^"?]*)(\?[^"]*)?"/g,
+        /(href|src|srcset)="\/([^"?]*)(\?[^"]*)?"/g,
         (_, attr, path, query = "") =>
           attr +
           '="' +
@@ -73,15 +75,13 @@ try {
           query +
           '"',
       );
-    if (["contact", "subscribe", "analytics"].includes(file)) {
-      html = html.replace(
-        /<\/h1>[\s\S]*?<\/main>/,
-        '</h1><p>GitHub Pages 미리보기에서는 문의 접수, 구독 및 실시간 통계를 지원하지 않습니다.</p><a href="../">갤러리로 돌아가기 →</a></main>',
-      );
-    }
     await mkdir("docs/" + file, { recursive: true });
     await writeFile("docs/" + file + "/index.html", html);
-    if (!file) await writeFile("index.html", html.replace("<head>", '<head><base href="./docs/">'));
+    if (!file)
+      await writeFile(
+        "index.html",
+        html.replace("<head>", '<head><base href="./docs/">'),
+      );
   }
   await writeFile("docs/.nojekyll", "");
   await copyFile(

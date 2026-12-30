@@ -1,0 +1,4 @@
+<fieldset><legend>수신할 소식 · 하나 이상 선택</legend>
+<input type="hidden" name="settings" value="1">
+<% topics.forEach((t,i)=>{ %><label><input type="checkbox" name="topic<%=i%>" <%=chosen.includes(i)?'checked':''%>> <%=t%></label><% }) %>
+</fieldset>
